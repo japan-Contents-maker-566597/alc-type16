@@ -62,15 +62,22 @@
     return `transform: scaleX(${flip}) scale(${scale}) rotate(${rot}deg); filter: grayscale(100%) contrast(${contrast}%) brightness(${bright}%);`;
   }
 
-  // Slow creeping blood-drip overlay while reading dossiers
+  // Slow viscous coagulated blood-drip overlay while reading dossiers
   if (!document.querySelector(".blood-curtain")) {
+    const svgFilter = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svgFilter.setAttribute("style", "position:absolute;width:0;height:0;");
+    svgFilter.innerHTML = `<defs><filter id="blood-goo"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>`;
+    document.body.appendChild(svgFilter);
+
     const curtain = document.createElement("div");
     curtain.className = "blood-curtain";
     const streams = [
-      { left: "4%", dur: "48s", delay: "0s", w: "2px" },
-      { left: "14%", dur: "68s", delay: "-14s", w: "3px" },
-      { left: "86%", dur: "58s", delay: "-9s", w: "2px" },
-      { left: "95%", dur: "74s", delay: "-26s", w: "3px" }
+      { left: "2.5%", dur: "68s", delay: "0s", w: "14px" },
+      { left: "6.5%", dur: "92s", delay: "-18s", w: "7px" },
+      { left: "13%", dur: "84s", delay: "-35s", w: "18px" },
+      { left: "84%", dur: "78s", delay: "-12s", w: "11px" },
+      { left: "91%", dur: "96s", delay: "-41s", w: "20px" },
+      { left: "96%", dur: "64s", delay: "-7s", w: "9px" }
     ];
     streams.forEach((s) => {
       const d = document.createElement("div");

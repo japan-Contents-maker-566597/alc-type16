@@ -48,23 +48,44 @@ body::after {
   pointer-events: none;
   z-index: 9990;
   overflow: hidden;
+  filter: url(#blood-goo) blur(0.4px);
 }
 
 .blood-stream {
   position: absolute;
-  top: -10px;
-  width: 3px;
-  background: linear-gradient(to bottom, rgba(110, 12, 12, 0.85) 0%, rgba(145, 18, 18, 0.72) 70%, rgba(165, 22, 22, 0.92) 100%);
-  border-radius: 0 0 99px 99px;
-  box-shadow: 0 0 6px rgba(139, 26, 26, 0.45);
-  animation: bloodCreep var(--dur, 55s) linear infinite;
+  top: -18px;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 2, 2, 0.96) 0%,
+    rgba(58, 5, 5, 0.90) 55%,
+    rgba(88, 9, 9, 0.88) 88%,
+    rgba(112, 12, 12, 0.95) 100%
+  );
+  border-radius: 0 0 50% 50% / 0 0 28px 28px;
+  box-shadow:
+    inset -2px 0 4px rgba(10, 0, 0, 0.8),
+    inset 1px 0 3px rgba(140, 20, 20, 0.25),
+    0 6px 10px rgba(0, 0, 0, 0.65);
+  animation: bloodCreep var(--dur, 75s) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.blood-stream::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 145%;
+  height: 16px;
+  background: radial-gradient(circle at 40% 35%, rgba(125, 16, 16, 0.95), rgba(42, 3, 3, 0.98) 72%);
+  border-radius: 50% 50% 48% 48% / 40% 40% 60% 60%;
 }
 
 @keyframes bloodCreep {
-  0% { height: 0vh; opacity: 0.25; }
-  15% { opacity: 0.75; }
-  85% { height: 92vh; opacity: 0.78; }
-  100% { height: 105vh; opacity: 0; }
+  0% { height: 0vh; opacity: 0.3; }
+  12% { opacity: 0.88; }
+  88% { height: 78vh; opacity: 0.9; }
+  100% { height: 96vh; opacity: 0; }
 }
 
 .cult-marquee {
