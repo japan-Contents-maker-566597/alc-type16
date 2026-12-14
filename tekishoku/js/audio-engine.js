@@ -282,7 +282,7 @@
       osc.type = "square";
       osc.frequency.setValueAtTime(160, now);
       osc.frequency.exponentialRampToValueAtTime(52, now + 0.045);
-      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.setValueAtTime(0.14, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -295,7 +295,7 @@
       osc.type = "sine";
       osc.frequency.setValueAtTime(720, now);
       osc.frequency.exponentialRampToValueAtTime(1040, now + 0.04);
-      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.setValueAtTime(0.12, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -314,7 +314,7 @@
     osc.type = "triangle";
     osc.frequency.setValueAtTime(currentMode === "cult" ? 190 : 420, now);
     osc.frequency.exponentialRampToValueAtTime(70, now + 0.025);
-    gain.gain.setValueAtTime(0.03, now);
+    gain.gain.setValueAtTime(0.09, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
