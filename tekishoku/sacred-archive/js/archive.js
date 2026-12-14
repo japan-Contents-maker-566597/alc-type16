@@ -91,6 +91,18 @@
     document.body.appendChild(curtain);
   }
 
+  const CLEARANCE_KEY = "nopal_clearance_tier";
+  function getClearance() {
+    const v = parseInt(localStorage.getItem(CLEARANCE_KEY) || "1", 10);
+    return (v >= 1 && v <= 3) ? v : 1;
+  }
+  function requiredTierForWard(ward) {
+    if (!ward) return 1;
+    if (ward.includes("第二")) return 2;
+    if (ward.includes("第三") || ward.includes("第四") || ward.includes("最奥") || ward.includes("懲罰")) return 3;
+    return 1;
+  }
+
   const page = document.body.dataset.archivePage;
 
   if (page === "index") {
@@ -98,14 +110,88 @@
     const searchInput = document.getElementById("cult-search-input");
     const wardSelect = document.getElementById("cult-ward-select");
     const hitCount = document.getElementById("cult-hit-count");
+    const statusLine = document.getElementById("clearance-status-line");
+    const gateBox = document.getElementById("clearance-gate-box");
     if (!grid || !window.CULT_RECORDS) return;
 
+    function renderClearanceGate() {
+      const tier = getClearance();
+      const labels = {
+        1: "現在の閲覧権限：見習い信徒（地下第一区画のみ閲覧可）",
+        2: "現在の閲覧権限：青年部権限（地下第一・第二区画が解錠されました）",
+        3: "現在の閲覧権限：幹部権限（全区画および「記録一〇一：照合の儀」が解錠されました）"
+      };
+      if (statusLine) statusLine.textContent = labels[tier] || labels[1];
+
+      if (wardSelect) {
+        Array.from(wardSelect.options).forEach((opt) => {
+          if (opt.value === "第二") opt.disabled = tier < 2;
+          if (opt.value === "第三" || opt.value === "第四") opt.disabled = tier < 3;
+        });
+      }
+
+      if (!gateBox) return;
+      if (tier === 1) {
+        gateBox.innerHTML = `
+          <div style="font-size:13px;color:#d4d8d2;margin-bottom:8px;">
+            <strong>【閲覧権限の昇格：青年部権限（第二区画の解錠）】</strong><br>
+            第二区画の記録を拝読するには、第一区画の記録（062等）や教団公式サイトにも記されし、御神体の根を拝受した<strong>「メキシコの地区名（カタカナ4文字）」</strong>をご入力ください。
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="tier-pass-input" placeholder="カタカナ4文字…" style="flex:1;min-width:180px;background:#090b09;color:#d4d8d2;border:1px solid #354235;padding:7px 10px;font-family:inherit;">
+            <button type="button" id="tier-pass-btn" style="background:#3a1010;color:#fde2e2;border:1px solid #7f1d1d;padding:7px 14px;cursor:pointer;font-family:inherit;">権限照合</button>
+          </div>
+          <div id="tier-pass-err" style="font-size:12px;color:#f87171;margin-top:6px;"></div>
+        `;
+        document.getElementById("tier-pass-btn").addEventListener("click", () => {
+          const val = document.getElementById("tier-pass-input").value.trim().toLowerCase();
+          if (val === "テピート" || val === "てぴーと" || val === "tepito") {
+            localStorage.setItem(CLEARANCE_KEY, "2");
+            renderClearanceGate();
+            renderGrid();
+          } else {
+            document.getElementById("tier-pass-err").textContent = "一致いたしません。第一区画の記録（062等）や教団サイトをご確認ください。";
+          }
+        });
+      } else if (tier === 2) {
+        gateBox.innerHTML = `
+          <div style="font-size:13px;color:#d4d8d2;margin-bottom:8px;">
+            <strong>【閲覧権限の昇格：幹部権限（第三・第四区画および記録101の解錠）】</strong><br>
+            さらに奥の記録へ進むには、第二区画の記録にも通じる、魂の受信軸となる<strong>「聖なる方角（漢字3文字）」</strong>をご入力ください。
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="tier-pass-input" placeholder="漢字3文字…" style="flex:1;min-width:180px;background:#090b09;color:#d4d8d2;border:1px solid #354235;padding:7px 10px;font-family:inherit;">
+            <button type="button" id="tier-pass-btn" style="background:#3a1010;color:#fde2e2;border:1px solid #7f1d1d;padding:7px 14px;cursor:pointer;font-family:inherit;">権限照合</button>
+          </div>
+          <div id="tier-pass-err" style="font-size:12px;color:#f87171;margin-top:6px;"></div>
+        `;
+        document.getElementById("tier-pass-btn").addEventListener("click", () => {
+          const val = document.getElementById("tier-pass-input").value.trim();
+          if (val === "北北東" || val === "ほくほくとう") {
+            localStorage.setItem(CLEARANCE_KEY, "3");
+            renderClearanceGate();
+            renderGrid();
+          } else {
+            document.getElementById("tier-pass-err").textContent = "一致いたしません。第二区画の記録や相談掲示板をご確認ください。";
+          }
+        });
+      } else {
+        gateBox.innerHTML = `
+          <div style="font-size:13px;color:#fca5a5;">
+            <strong>【幹部権限 認証済み】</strong> 全百柱の記録および最深部「<a href="ritual.html" style="color:#fff;text-decoration:underline;">記録一〇一：照合の儀</a>」への接続が許可されております。御神体があなた様を歓迎しております。
+          </div>
+        `;
+      }
+    }
+
     function renderGrid() {
+      const tier = getClearance();
       const q = (searchInput ? searchInput.value : "").trim();
       const ward = wardSelect ? wardSelect.value : "all";
       grid.innerHTML = "";
 
       const filtered = window.CULT_RECORDS.filter((rec) => {
+        if (requiredTierForWard(rec.ward) > tier) return false;
         const wardOk = ward === "all" || rec.ward.includes(ward);
         const textOk =
           !q ||
@@ -117,7 +203,7 @@
         return wardOk && textOk;
       });
 
-      if (hitCount) hitCount.textContent = `${filtered.length}件`;
+      if (hitCount) hitCount.textContent = `${filtered.length}件表示（全100柱中）`;
 
       filtered.forEach((rec) => {
         const a = document.createElement("a");
@@ -138,20 +224,29 @@
       });
 
       if (!q && ward === "all") {
-        const slot101 = document.createElement("a");
+        const slot101 = document.createElement(tier >= 3 ? "a" : "div");
         slot101.className = "cult-card is-empty";
-        slot101.href = "ritual.html";
-        slot101.innerHTML = `
-          <div class="cult-card-no" style="color:#c53030;">記録 101</div>
-          <div class="cult-card-name" style="color:#fca5a5;margin:8px 0;">奉納予定枠（照合中）</div>
-          <div class="cult-card-date" style="color:#9ca3af;">※五柱を拝読せし者、ここより照合の儀へお進みください</div>
-        `;
+        if (tier >= 3) {
+          slot101.href = "ritual.html";
+          slot101.innerHTML = `
+            <div class="cult-card-no" style="color:#c53030;">記録 101</div>
+            <div class="cult-card-name" style="color:#fca5a5;margin:8px 0;">奉納予定枠（照合待機中）</div>
+            <div class="cult-card-date" style="color:#9ca3af;">▶ ここより「記録一〇一：照合の儀」へお進みください</div>
+          `;
+        } else {
+          slot101.innerHTML = `
+            <div class="cult-card-no" style="color:#6b7280;">記録 101 [封印中]</div>
+            <div class="cult-card-name" style="color:#9ca3af;margin:8px 0;">幹部権限が必要</div>
+            <div class="cult-card-date" style="color:#6b7280;">※上の権限照合より段階的に昇格してください</div>
+          `;
+        }
         grid.appendChild(slot101);
       }
     }
 
     if (searchInput) searchInput.addEventListener("input", renderGrid);
     if (wardSelect) wardSelect.addEventListener("change", renderGrid);
+    renderClearanceGate();
     renderGrid();
   }
 
@@ -160,6 +255,25 @@
     const id = parseInt(params.get("id") || "1", 10);
     const rec = (window.CULT_RECORDS || []).find((r) => r.id === id) || window.CULT_RECORDS[0];
     if (!rec) return;
+
+    const reqTier = requiredTierForWard(rec.ward);
+    if (getClearance() < reqTier) {
+      const root = document.getElementById("dossier-root");
+      if (root) {
+        root.innerHTML = `
+          <div class="sacred-seal" style="margin-top:0;">【 閲覧権限不足：${rec.ward} 】</div>
+          <p class="dossier-body" style="margin-top:14px;">
+            この記録（記録 ${pad3(rec.id)}）は上位の閲覧権限（階層${reqTier}）にて封鎖されております。<br>
+            秘教本一覧画面の上部「権限照合」より、段階的に昇格をお済ませください。
+          </p>
+          <div class="dossier-nav" style="margin-top:20px;">
+            <a href="./">← 秘教本一覧へ戻る</a>
+            <span></span>
+          </div>
+        `;
+      }
+      return;
+    }
 
     document.title = `記録 ${pad3(rec.id)}：${rec.name}｜聖ノパル教会 魂の秘教本図鑑`;
     const metaEl = document.getElementById("record-meta-id");

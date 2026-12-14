@@ -96,9 +96,24 @@
   <script>
     (function () {
       localStorage.setItem("nopal_awakened", "1");
+      const tier = parseInt(localStorage.getItem("nopal_clearance_tier") || "1", 10);
+      const gate = document.getElementById("ritual-gate");
+      if (tier < 3 && gate) {
+        gate.innerHTML = `
+          <h2 class="dossier-section-title">【 奉納資格・閲覧権限不足 】</h2>
+          <p class="dossier-body">
+            「記録一〇一：照合の儀」は、<strong>幹部権限（地下第三・第四区画の解錠）</strong>を得た御方のみお入りいただけます。<br>
+            まずは秘教本一覧へお戻りになり、第一区画・第二区画の記録から権限の昇格をお済ませください。
+          </p>
+          <div class="dossier-nav" style="margin-top:18px;">
+            <a href="./">← 秘教本一覧へ戻る</a>
+            <span></span>
+          </div>
+        `;
+        return;
+      }
       const form = document.getElementById("ritual-form");
       const err = document.getElementById("ritual-err");
-      const gate = document.getElementById("ritual-gate");
       const done = document.getElementById("ritual-done");
 
       const revBtn = document.getElementById("play-rev-btn");
