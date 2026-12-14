@@ -192,6 +192,34 @@
 
       ${rec.excerpt ? `<div class="hand-note" style="color:#d4d8d2;border-color:#3d4d3d;background:#090c09;line-height:1.85;margin:16px 0;"><strong>【添付資料：押収端末・最後の記録】</strong><br>${rec.excerpt}</div>` : ""}
 
+      ${(rec.evidenceType && rec.evidenceType !== "audio") ? `
+        <div style="margin:18px 0;padding:12px;border:1px solid #2c3a2c;background:#070907;">
+          <div style="font-size:12px;color:#8fa38d;margin-bottom:8px;">▶ 添付画像資料：${rec.evidenceTitle || "押収証拠"}</div>
+          <img src="evidence/ev_${rec.id}.png" alt="${rec.evidenceTitle || "添付資料"}" style="width:100%;max-width:520px;display:block;border:1px solid #222;margin:0 auto;">
+        </div>
+      ` : ""}
+
+      ${rec.evidenceType === "audio" ? `
+        <div style="margin:18px 0;padding:14px;border:1px solid #4a1e1e;background:#100808;">
+          <div style="font-size:12px;color:#fca5a5;margin-bottom:8px;">▶ 押収録音データ：${rec.evidenceTitle || "音声記録"}</div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="play-ev-tape" style="background:#3a1010;color:#fde2e2;border:1px solid #7f1d1d;padding:7px 14px;font-size:12px;cursor:pointer;">▶ 録音データを再生（00:03）</button>
+            <div style="display:flex;align-items:flex-end;gap:3px;height:22px;">
+              <span style="width:3px;height:8px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:18px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:12px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:21px;background:#c53030;"></span>
+              <span style="width:3px;height:10px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:16px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:7px;background:#8b1a1a;"></span>
+              <span style="width:3px;height:19px;background:#c53030;"></span>
+              <span style="width:3px;height:11px;background:#8b1a1a;"></span>
+            </div>
+          </div>
+          ${(rec.evidenceLines && rec.evidenceLines.length) ? `<p style="font-size:12px;color:#d4d8d2;margin-top:10px;line-height:1.7;">${rec.evidenceLines.join("<br>")}</p>` : ""}
+        </div>
+      ` : ""}
+
       <h2 class="dossier-section-title">${rec.profile ? "三、奉納後の所見・御神体の反応" : "記録係・幹部所見"}</h2>
       <p class="dossier-body">${rec.note}</p>
 
@@ -203,5 +231,14 @@
         ${nextLink}
       </div>
     `;
+
+    const tapeBtn = document.getElementById("play-ev-tape");
+    if (tapeBtn && window.NopalAudio && window.NopalAudio.playEvidenceTape) {
+      tapeBtn.addEventListener("click", () => {
+        window.NopalAudio.playEvidenceTape();
+        tapeBtn.textContent = "■ 再生中…（雑音混じり）";
+        setTimeout(() => { tapeBtn.textContent = "▶ 録音データを再生（00:03）"; }, 3500);
+      });
+    }
   }
 })();

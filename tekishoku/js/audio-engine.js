@@ -365,11 +365,41 @@
     }
   });
 
+  function playEvidenceTape() {
+    const audioCtx = ensureCtx();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    // Tape hiss + muffled low voice-like hum for recovered audio records
+    const bufSize = audioCtx.sampleRate * 3.5;
+    const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.04;
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuf;
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = "bandpass";
+    lp.frequency.value = 640;
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.35, now);
+    ng.gain.exponentialRampToValueAtTime(0.01, now + 3.4);
+    noise.connect(lp);
+    lp.connect(ng);
+    ng.connect(audioCtx.destination);
+    noise.start(now);
+
+    [175, 162, 148, 130].forEach((f, idx) => {
+      playTone(audioCtx, f, now + 0.3 + idx * 0.72, 0.55, "sawtooth", 0.032);
+    });
+  }
+
   window.NopalAudio = {
     CHANT_LYRICS: CHANT_LYRICS,
     toggle: toggle,
     playClip: playClip,
     playDoorSealSfx: playDoorSealSfx,
+    playEvidenceTape: playEvidenceTape,
     setMode: function (mode) {
       currentMode = mode;
       updateToggleUI();
