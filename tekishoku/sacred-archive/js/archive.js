@@ -163,10 +163,14 @@
         </div>
       </div>
 
-      <h2 class="dossier-section-title">生前の様子と御許へお迎えした経緯</h2>
+      ${rec.profile ? `<h2 class="dossier-section-title">一、生前の素性と心の渇き</h2><p class="dossier-body">${rec.profile}</p>` : ""}
+
+      <h2 class="dossier-section-title">${rec.profile ? "二、接触から還御までの経過" : "生前の様子と御許へお迎えした経緯"}</h2>
       <p class="dossier-body">${rec.reason}</p>
 
-      <h2 class="dossier-section-title">記録係・幹部所見</h2>
+      ${rec.excerpt ? `<div class="hand-note" style="color:#d4d8d2;border-color:#3d4d3d;background:#090c09;line-height:1.85;margin:16px 0;"><strong>【添付資料：押収端末・最後の記録】</strong><br>${rec.excerpt}</div>` : ""}
+
+      <h2 class="dossier-section-title">${rec.profile ? "三、奉納後の所見・御神体の反応" : "記録係・幹部所見"}</h2>
       <p class="dossier-body">${rec.note}</p>
 
       ${rec.handNote ? `<div class="hand-note">${rec.handNote}</div>` : ""}
