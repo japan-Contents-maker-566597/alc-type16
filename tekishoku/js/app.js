@@ -45,23 +45,37 @@
       ];
       let tickCount = 0;
 
+      function formatTweetBody(txt) {
+        return txt.replace(/(#[^\s#]+)/g, '<span class="x-hash">$1</span>');
+      }
+
       function renderFeed() {
-        feedEl.innerHTML = feedItems.map((p) => {
-          const timeStr = p.mins === 0 ? "たった今" : `${p.mins}分前`;
+        const xLogo = '<svg viewBox="0 0 24 24" width="16" height="16" fill="#0f1419"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+        const rows = feedItems.map((p) => {
+          const timeStr = p.mins === 0 ? "たった今" : `${p.mins}分`;
           const inner = `
-            <div class="x-post-head">
-              <div class="x-avatar" style="background:${p.bg};">${p.init}</div>
-              <div><div class="x-user-name">${p.name}</div><div class="x-user-handle">${p.handle}</div></div>
-              <span style="margin-left:auto;font-size:11px;color:${p.mins === 0 ? "#16a34a" : "#94a3b8"};font-weight:700;">${timeStr}</span>
+            <div class="x-tweet-avatar" style="background:${p.bg};">${p.init}</div>
+            <div class="x-tweet-main">
+              <div class="x-tweet-head">
+                <span class="x-tweet-name">${p.name}</span>
+                <span class="x-tweet-handle">${p.handle} · ${timeStr}</span>
+                <span style="margin-left:auto;opacity:0.75;">${xLogo}</span>
+              </div>
+              <p class="x-tweet-body">${formatTweetBody(p.body)}</p>
+              <div class="x-tweet-actions">
+                <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> ${Math.max(1, Math.floor(p.rt / 3))}</span>
+                <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> ${p.rt}</span>
+                <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${p.likes}</span>
+                <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/></svg> ${(p.likes * 18).toLocaleString()}</span>
+              </div>
             </div>
-            <p class="x-post-body">${p.body}</p>
-            <div class="x-post-meta"><span>♥ ${p.likes}  ↻ ${p.rt}</span></div>
           `;
           if (p.href) {
-            return `<a class="x-post-card" href="${p.href}" style="display:block;width:100%;text-decoration:none;color:inherit;margin-bottom:10px;" data-keep-ref>${inner}</a>`;
+            return `<a class="x-tweet-row" href="${p.href}" data-keep-ref>${inner}</a>`;
           }
-          return `<div class="x-post-card" style="width:100%;margin-bottom:10px;">${inner}</div>`;
+          return `<div class="x-tweet-row">${inner}</div>`;
         }).join("");
+        feedEl.innerHTML = `<div class="x-timeline-box">${rows}</div>`;
       }
 
       renderFeed();
