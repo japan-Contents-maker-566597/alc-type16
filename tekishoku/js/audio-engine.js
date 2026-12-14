@@ -268,10 +268,108 @@
     customSource = src;
   }
 
+  function playClickSfx() {
+    if (sessionStorage.getItem("nopal_bgm_on") === "0") return;
+    const audioCtx = ensureCtx();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const mazeStep = parseInt(sessionStorage.getItem("nopal_maze_step") || "-1", 10);
+
+    if (currentMode === "cult" || mazeStep >= 2) {
+      // Dry mechanical terminal relay click + faint static tick
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.045);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else {
+      // Crisp pop UI click
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(720, now);
+      osc.frequency.exponentialRampToValueAtTime(1040, now + 0.04);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+  }
+
+  function playKeySfx() {
+    if (sessionStorage.getItem("nopal_bgm_on") === "0") return;
+    const audioCtx = ensureCtx();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(currentMode === "cult" ? 190 : 420, now);
+    osc.frequency.exponentialRampToValueAtTime(70, now + 0.025);
+    gain.gain.setValueAtTime(0.03, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.035);
+  }
+
+  function playDoorSealSfx() {
+    const audioCtx = ensureCtx();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    // Heavy stone/iron door thud + lingering high-pitched ringing
+    const thud = audioCtx.createOscillator();
+    const thudG = audioCtx.createGain();
+    thud.type = "sine";
+    thud.frequency.setValueAtTime(92, now);
+    thud.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+    thudG.gain.setValueAtTime(0.32, now);
+    thudG.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+    thud.connect(thudG);
+    thudG.connect(audioCtx.destination);
+    thud.start(now);
+    thud.stop(now + 0.8);
+
+    const ring = audioCtx.createOscillator();
+    const ringG = audioCtx.createGain();
+    ring.type = "sine";
+    ring.frequency.setValueAtTime(1920, now + 0.15);
+    ringG.gain.setValueAtTime(0.0001, now + 0.15);
+    ringG.gain.linearRampToValueAtTime(0.035, now + 0.35);
+    ringG.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+    ring.connect(ringG);
+    ringG.connect(audioCtx.destination);
+    ring.start(now + 0.15);
+    ring.stop(now + 3.9);
+  }
+
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest("a, button, .option-btn, .cult-card, .type-card, .match-box");
+    if (el && el.id !== "nopal-bgm-toggle") {
+      playClickSfx();
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+      playKeySfx();
+    }
+  });
+
   window.NopalAudio = {
     CHANT_LYRICS: CHANT_LYRICS,
     toggle: toggle,
     playClip: playClip,
+    playDoorSealSfx: playDoorSealSfx,
     setMode: function (mode) {
       currentMode = mode;
       updateToggleUI();

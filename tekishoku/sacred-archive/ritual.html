@@ -127,6 +127,9 @@
         if (ok1 && ok2 && ok3) {
           localStorage.setItem("nopal_ritual_done", "1");
           document.title = "ありがとうございます。きんじつ おむかえに あがります";
+          if (window.NopalAudio && window.NopalAudio.playDoorSealSfx) {
+            window.NopalAudio.playDoorSealSfx();
+          }
 
           gate.style.display = "none";
           done.style.display = "block";
