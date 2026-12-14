@@ -62,6 +62,28 @@
     return `transform: scaleX(${flip}) scale(${scale}) rotate(${rot}deg); filter: grayscale(100%) contrast(${contrast}%) brightness(${bright}%);`;
   }
 
+  // Slow creeping blood-drip overlay while reading dossiers
+  if (!document.querySelector(".blood-curtain")) {
+    const curtain = document.createElement("div");
+    curtain.className = "blood-curtain";
+    const streams = [
+      { left: "4%", dur: "48s", delay: "0s", w: "2px" },
+      { left: "14%", dur: "68s", delay: "-14s", w: "3px" },
+      { left: "86%", dur: "58s", delay: "-9s", w: "2px" },
+      { left: "95%", dur: "74s", delay: "-26s", w: "3px" }
+    ];
+    streams.forEach((s) => {
+      const d = document.createElement("div");
+      d.className = "blood-stream";
+      d.style.left = s.left;
+      d.style.width = s.w;
+      d.style.setProperty("--dur", s.dur);
+      d.style.animationDelay = s.delay;
+      curtain.appendChild(d);
+    });
+    document.body.appendChild(curtain);
+  }
+
   const page = document.body.dataset.archivePage;
 
   if (page === "index") {
