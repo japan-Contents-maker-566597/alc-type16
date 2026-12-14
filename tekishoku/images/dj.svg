@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#cffafe"/>
+  <circle cx="330" cy="80" r="24" fill="#67e8f9" opacity="0.6"/>
+  <!-- Street Jacket -->
+  <path d="M78 400 C88 302, 130 282, 200 282 C270 282, 312 302, 322 400 Z" fill="#a855f7" stroke="#111827" stroke-width="7"/>
+  <!-- Neck & Head -->
+  <rect x="178" y="246" width="44" height="42" rx="12" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Headphone Band -->
+  <path d="M98 182 C98 85, 302 85, 302 182" fill="none" stroke="#111827" stroke-width="18" stroke-linecap="round"/>
+  <path d="M98 182 C98 85, 302 85, 302 182" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="200" cy="180" rx="74" ry="78" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Spiky Hair -->
+  <path d="M126 150 L118 112 L152 122 L176 86 L204 116 L236 86 L258 122 L282 112 L274 150 Z" fill="#1f2937" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Neon Headphone Cups -->
+  <rect x="86" y="156" width="32" height="62" rx="14" fill="#4ade80" stroke="#111827" stroke-width="7"/>
+  <rect x="282" y="156" width="32" height="62" rx="14" fill="#4ade80" stroke="#111827" stroke-width="7"/>
+  <!-- Shades -->
+  <rect x="142" y="158" width="48" height="30" rx="8" fill="#111827"/>
+  <rect x="210" y="158" width="48" height="30" rx="8" fill="#111827"/>
+  <line x1="190" y1="170" x2="210" y2="170" stroke="#111827" stroke-width="6"/>
+  <!-- Hype Grin -->
+  <path d="M164 218 Q200 248 236 218 Z" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <!-- Vinyl Record -->
+  <circle cx="290" cy="348" r="46" fill="#111827" stroke="#111827" stroke-width="6"/>
+  <circle cx="290" cy="348" r="16" fill="#f43f5e" stroke="#ffffff" stroke-width="4"/>
+</svg>

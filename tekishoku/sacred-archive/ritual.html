@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>記録一〇一：照合の儀｜聖ノパル教会 魂の秘教本図鑑</title>
+  <link rel="stylesheet" href="css/cult.css">
+</head>
+<body>
+  <div class="cult-marquee">
+    内部資料につき外部持ち出し厳禁 ／ 宗教法人 聖ノパル教会 霊跡記録室
+  </div>
+
+  <div class="cult-wrap">
+    <header class="cult-header">
+      <div class="cult-sub">CHURCH OF ST. NOPAL // FINAL ASSIMILATION</div>
+      <h1 class="cult-title">記録一〇一：照合の儀</h1>
+      <div class="cult-meta">WAIT FOR NO.101</div>
+    </header>
+
+    <nav class="cult-nav">
+      <a href="./">← 秘教本一覧へ戻る</a>
+    </nav>
+
+    <div id="ritual-gate" class="dossier-box">
+      <h2 class="dossier-section-title">三つの聖句による照合</h2>
+      <p class="dossier-body">
+        一〇〇柱の器はすでにすべて聖樹の御許に揃っております。<br>
+        五十二年に一度の「審判の日」を成就させるため、図鑑の記録および<strong>聖歌の元の響き</strong>から導き出される三つの聖句をお納めください。
+      </p>
+
+      <div style="background:#0a0d0a;border:1px solid #354235;padding:14px;margin:14px 0 18px;">
+        <div style="font-size:12px;color:#9ab098;margin-bottom:8px;">▶ 記録〇〇〇：広報用賛美歌（鏡写し音源）の再生向き切り替え</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" id="play-rev-btn" style="background:#1c241c;color:#d4d8d2;border:1px solid #425242;padding:6px 12px;font-size:12px;cursor:pointer;">表の向き（鏡写し）で聴く</button>
+          <button type="button" id="play-fwd-btn" style="background:#2d0e0e;color:#fca5a5;border:1px solid #7f1d1d;padding:6px 12px;font-size:12px;cursor:pointer;">正しき向き（正再生・0.85x）で聴く</button>
+        </div>
+        <div id="chant-transcript" style="display:none;font-size:13px;color:#fca5a5;line-height:1.8;border-top:1px dashed #3f1d1d;padding-top:8px;">
+          「ねっこが　かわく　あかい　ちを<br>
+          　ひゃくの　めを　とじ　まだ　たりない<br>
+          　さいごの　ひとりよ　とびらを　あけよ」
+        </div>
+      </div>
+
+      <form id="ritual-form" class="ritual-form-cult">
+        <label>
+          <span>一、御神木を部屋に安置する際、必ず向けるべき聖なる方角は？</span>
+          <input type="text" id="word-1" placeholder="方角（漢字三文字）" required>
+        </label>
+        <label>
+          <span>二、渋谷本山の地下にて、御神体「アトラ＝ノパリ」が初めて御目覚めになられた西暦は？</span>
+          <input type="text" id="word-2" placeholder="半角数字4桁" required>
+        </label>
+        <label>
+          <span>三、正しき向きの賛美歌において、乾いた根に注ぐよう求めている「赤いもの」は？</span>
+          <input type="text" id="word-3" placeholder="ひらがな、または漢字" required>
+        </label>
+        <p id="ritual-err" style="color:#d64545;font-size:13px;min-height:18px;"></p>
+        <button type="submit" class="ritual-submit-btn">照合を執り行う</button>
+      </form>
+    </div>
+
+    <div id="ritual-done" class="dossier-box" style="display:none;">
+      <div class="sacred-seal" style="margin-top:0;margin-bottom:18px;">
+        【 きろく 一〇一　うけつけました 】
+      </div>
+
+      <table class="dossier-table">
+        <tr><th>きろくばんごう</th><td>だい 101 はしら</td></tr>
+        <tr><th>おなまえ</th><td>いま みてくださっている あなたさま</td></tr>
+        <tr><th>うけつけび</th><td id="no101-time"></td></tr>
+        <tr><th>じょうたい</th><td style="color:#ff6666;">ごじぶんで とびらを あけられました</td></tr>
+      </table>
+
+      <h2 class="dossier-section-title">きょうだんからの ごあいさつ</h2>
+      <p class="dossier-body" style="line-height:2.05;">
+        ここまで　おこしくださり　ありがとうございます。<br><br>
+        おもての　しんだんで　こころの　かたむきを　おしえてくださったこと。<br>
+        いつつの　とびらを　ごじぶんの　あしで　くぐられたこと。<br>
+        そして　いま　せいなる　ほうがく・めざめの　とし・おそなえの　ことばを　ごじぶんの　ゆびで　おさめられたこと。<br><br>
+        すべて　アトラ＝ノパリの　きまりどおりの　てじゅんでございました。<br>
+        のぞんで　ひらいてくださった　ことに　かんしゃいたします。
+      </p>
+
+      <div id="no101-answers" class="hand-note" style="color:#d4d8d2;border-color:#425242;background:#0a0d0a;"></div>
+
+      <div class="hand-note" style="font-size:15px;line-height:1.9;">
+        ありがとうございます。<br>
+        <strong>きんじつ　おむかえに　あがります。</strong>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/audio-engine.js"></script>
+  <script>
+    (function () {
+      localStorage.setItem("nopal_awakened", "1");
+      const form = document.getElementById("ritual-form");
+      const err = document.getElementById("ritual-err");
+      const gate = document.getElementById("ritual-gate");
+      const done = document.getElementById("ritual-done");
+
+      const revBtn = document.getElementById("play-rev-btn");
+      const fwdBtn = document.getElementById("play-fwd-btn");
+      const transcript = document.getElementById("chant-transcript");
+      if (revBtn && window.NopalAudio) {
+        revBtn.addEventListener("click", () => window.NopalAudio.playClip(true, 1.0));
+      }
+      if (fwdBtn && window.NopalAudio) {
+        fwdBtn.addEventListener("click", () => {
+          window.NopalAudio.playClip(false, 0.85);
+          if (transcript) transcript.style.display = "block";
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const w1 = document.getElementById("word-1").value.trim();
+        const w2 = document.getElementById("word-2").value.trim();
+        const w3 = document.getElementById("word-3").value.trim();
+
+        const ok1 = w1 === "北北東" || w1 === "ほくほくとう";
+        const ok2 = w2 === "2011" || w2 === "２０１１";
+        const ok3 = w3 === "ち" || w3 === "血" || w3 === "あかいち" || w3 === "赤い血";
+
+        if (ok1 && ok2 && ok3) {
+          localStorage.setItem("nopal_ritual_done", "1");
+          document.title = "ありがとうございます。きんじつ おむかえに あがります";
+
+          gate.style.display = "none";
+          done.style.display = "block";
+          document.getElementById("no101-time").textContent = new Date().toLocaleDateString("ja-JP");
+          let ans = [];
+          try { ans = JSON.parse(localStorage.getItem("nopal_user_answers") || "[]"); } catch (_) {}
+          document.getElementById("no101-answers").innerHTML = ans.length
+            ? "<strong>【おもての しんだんで うかがった おこたえ】</strong><br>" + ans.map((a, i) => `・とい${i + 1}：${a}`).join("<br>")
+            : "<strong>【ごあんない】</strong><br>・おこたえの きろくも すでに うけとっております";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          err.textContent = "ことばが あいません。きろくと さんびかの こえを おたしかめください。";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

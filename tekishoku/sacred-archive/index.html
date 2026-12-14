@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>聖ノパル教会　魂の秘教本図鑑</title>
+  <link rel="stylesheet" href="css/cult.css">
+</head>
+<body data-archive-page="index">
+  <div class="cult-marquee">
+    内部資料につき外部持ち出し厳禁 ／ 宗教法人 聖ノパル教会 霊跡記録室
+  </div>
+
+  <div class="cult-wrap">
+    <header class="cult-header">
+      <div class="cult-sub">CHURCH OF ST. NOPAL // SACRED SPECIMEN REGISTRY</div>
+      <h1 class="cult-title">聖ノパル教会　魂の秘教本図鑑</h1>
+      <div class="cult-meta">管理階層：渋谷本部・地下書庫 ／ 奉納済：一〇〇柱 ／ 待機中：一柱</div>
+    </header>
+
+    <nav class="cult-nav">
+      <a href="./">秘教本一覧（一〇〇柱）</a>
+      <a href="ritual.html">記録一〇一：照合の儀</a>
+    </nav>
+
+    <div class="cult-intro">
+      本図鑑は、五十二年に一度の「審判の日」に向け、聖樹ノパル（Nohpalli）の御許へお迎え申し上げた百柱の尊き魂を記録した内部秘録でございます。<br>
+      各御姿の両眼につきましては、俗世への未練を断ち、魂が外界へ迷い出ぬよう教義に基づき封印を施しております。
+    </div>
+
+    <div class="cult-search-bar">
+      <input type="search" id="cult-search-input" placeholder="記録照会（俗名・経歴・キーワードを入力…）">
+      <select id="cult-ward-select">
+        <option value="all">全区画（一〇〇柱）</option>
+        <option value="第一">地下第一区画</option>
+        <option value="第二">地下第二区画</option>
+        <option value="第三">地下第三区画</option>
+        <option value="第四">地下第四区画</option>
+      </select>
+      <span id="cult-hit-count" style="font-size:12px;color:#7b8479;">100件</span>
+    </div>
+
+    <div id="cult-grid" class="cult-grid"></div>
+  </div>
+
+  <script src="../js/audio-engine.js"></script>
+  <script src="js/cult-data.js"></script>
+  <script src="js/archive.js"></script>
+  <script>
+    (function () {
+      localStorage.setItem("nopal_awakened", "1");
+      document.title = localStorage.getItem("nopal_ritual_done") === "1"
+        ? "ありがとうございます。きんじつ おむかえに あがります"
+        : "きろくを よんでくださり ありがとうございます";
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+(function () {
+  function pad3(n) {
+    return String(n).padStart(3, "0");
+  }
+
+  // Exact eye-band height for 3:4 portraits (864x1152 -> viewBox 100x133, eyes at y ~ 50..58)
+  function buildSealOverlay(seed, styleType, isDamaged) {
+    const isRed = styleType === 1;
+    const isTape = styleType === 2;
+    const isMarker = styleType === 3;
+    const centerY = 53 + ((seed % 5) - 2);
+    const lines = [];
+
+    // Optional film scratches / ink blotches for damaged records
+    const scratch = isDamaged
+      ? `<line x1="${15 + (seed % 30)}" y1="0" x2="${20 + (seed % 30)}" y2="133" stroke="#050505" stroke-width="1.2" opacity="0.6"/>
+         <circle cx="${70 - (seed % 20)}" cy="${88 + (seed % 15)}" r="10" fill="#040404" opacity="0.75"/>`
+      : "";
+
+    if (isTape) {
+      const rot = ((seed % 7) - 3) * 0.8;
+      return `<svg class="scribble-overlay" viewBox="0 0 100 133" preserveAspectRatio="none">
+        ${scratch}
+        <rect x="12" y="${centerY - 10}" width="76" height="20" fill="#080808" opacity="0.98" transform="rotate(${rot} 50 ${centerY})"/>
+        <rect x="14" y="${centerY - 9}" width="72" height="18" fill="none" stroke="#222" stroke-width="0.6" transform="rotate(${rot} 50 ${centerY})"/>
+      </svg>`;
+    }
+
+    if (isMarker) {
+      const rot = ((seed % 5) - 2) * 1.1;
+      return `<svg class="scribble-overlay" viewBox="0 0 100 133" preserveAspectRatio="none">
+        ${scratch}
+        <path d="M 10 ${centerY} L 90 ${centerY + rot}" stroke="#050505" stroke-width="20" stroke-linecap="butt" opacity="0.97"/>
+        <path d="M 14 ${centerY - 3} L 86 ${centerY - 2 + rot}" stroke="#141414" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+      </svg>`;
+    }
+
+    const mainColor = isRed ? "#6e0a0a" : "#060606";
+    const subColor = isRed ? "#380303" : "#151515";
+
+    lines.push(`<path d="M 16 ${centerY} L 84 ${centerY}" stroke="${mainColor}" stroke-width="13" stroke-linecap="round" opacity="0.92"/>`);
+    for (let i = 0; i < 24; i++) {
+      const y1 = centerY + ((i * 7 + seed * 3) % 20) - 10;
+      const y2 = centerY + ((i * 11 + seed * 5) % 20) - 10;
+      const x1 = 10 + ((i * 9 + seed) % 14);
+      const x2 = 90 - ((i * 5 + seed) % 14);
+      const cx = 50 + ((i % 2 === 0 ? 1 : -1) * (10 + (seed % 8)));
+      const cy = (y1 + y2) / 2 + ((i % 3) - 1) * 4;
+      const w = 2.8 + ((i + seed) % 3) * 1.1;
+      const c = i % 3 === 0 ? subColor : mainColor;
+      lines.push(`<path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="0.95"/>`);
+    }
+    return `<svg class="scribble-overlay" viewBox="0 0 100 133" preserveAspectRatio="none">${scratch}${lines.join("")}</svg>`;
+  }
+
+  function buildPhotoStyle(seed) {
+    const flip = seed % 2 === 0 ? -1 : 1;
+    const scale = (1.02 + (seed % 4) * 0.04).toFixed(2);
+    const rot = (((seed * 3) % 5) - 2) * 0.6;
+    const contrast = 125 + (seed % 6) * 12;
+    const bright = 68 + (seed % 5) * 6;
+    return `transform: scaleX(${flip}) scale(${scale}) rotate(${rot}deg); filter: grayscale(100%) contrast(${contrast}%) brightness(${bright}%);`;
+  }
+
+  const page = document.body.dataset.archivePage;
+
+  if (page === "index") {
+    const grid = document.getElementById("cult-grid");
+    const searchInput = document.getElementById("cult-search-input");
+    const wardSelect = document.getElementById("cult-ward-select");
+    const hitCount = document.getElementById("cult-hit-count");
+    if (!grid || !window.CULT_RECORDS) return;
+
+    function renderGrid() {
+      const q = (searchInput ? searchInput.value : "").trim();
+      const ward = wardSelect ? wardSelect.value : "all";
+      grid.innerHTML = "";
+
+      const filtered = window.CULT_RECORDS.filter((rec) => {
+        const wardOk = ward === "all" || rec.ward.includes(ward);
+        const textOk =
+          !q ||
+          rec.name.includes(q) ||
+          rec.background.includes(q) ||
+          rec.reason.includes(q) ||
+          rec.note.includes(q) ||
+          pad3(rec.id).includes(q);
+        return wardOk && textOk;
+      });
+
+      if (hitCount) hitCount.textContent = `${filtered.length}件`;
+
+      filtered.forEach((rec) => {
+        const a = document.createElement("a");
+        a.className = "cult-card";
+        a.href = `record.html?id=${rec.id}`;
+        const dmgCls = rec.redacted ? " is-damaged" : "";
+        const imgStyle = buildPhotoStyle(rec.id);
+        a.innerHTML = `
+          <div class="portrait-frame${dmgCls}">
+            <img src="${rec.photo}" alt="記録${pad3(rec.id)}" style="${imgStyle}" loading="lazy">
+            ${buildSealOverlay(rec.id, rec.sealStyle, rec.redacted)}
+          </div>
+          <div class="cult-card-no">記録 ${pad3(rec.id)}</div>
+          <div class="cult-card-name">${rec.name}（${rec.age}）</div>
+          <div class="cult-card-date">${rec.date}</div>
+        `;
+        grid.appendChild(a);
+      });
+
+      if (!q && ward === "all") {
+        const slot101 = document.createElement("a");
+        slot101.className = "cult-card is-empty";
+        slot101.href = "ritual.html";
+        slot101.innerHTML = `
+          <div class="cult-card-no" style="color:#c53030;">記録 101</div>
+          <div class="cult-card-name" style="color:#fca5a5;margin:8px 0;">奉納予定枠（照合中）</div>
+          <div class="cult-card-date" style="color:#9ca3af;">※五柱を拝読せし者、ここより照合の儀へお進みください</div>
+        `;
+        grid.appendChild(slot101);
+      }
+    }
+
+    if (searchInput) searchInput.addEventListener("input", renderGrid);
+    if (wardSelect) wardSelect.addEventListener("change", renderGrid);
+    renderGrid();
+  }
+
+  if (page === "record") {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id") || "1", 10);
+    const rec = (window.CULT_RECORDS || []).find((r) => r.id === id) || window.CULT_RECORDS[0];
+    if (!rec) return;
+
+    document.title = `記録 ${pad3(rec.id)}：${rec.name}｜聖ノパル教会 魂の秘教本図鑑`;
+    const metaEl = document.getElementById("record-meta-id");
+    if (metaEl) metaEl.textContent = `ARCHIVE NO.${pad3(rec.id)} // SEALED`;
+
+    const root = document.getElementById("dossier-root");
+    const dmgCls = rec.redacted ? " is-damaged" : "";
+    const imgStyle = buildPhotoStyle(rec.id);
+    const prevLink = rec.id > 1 ? `<a href="record.html?id=${rec.id - 1}">← 前の記録（${pad3(rec.id - 1)}）</a>` : `<span></span>`;
+    const nextLink = rec.id < 100 ? `<a href="record.html?id=${rec.id + 1}">次の記録（${pad3(rec.id + 1)}） →</a>` : `<a href="ritual.html">記録 101：照合の儀へ →</a>`;
+
+    root.innerHTML = `
+      <div class="dossier-top">
+        <div class="dossier-photo-col">
+          <div class="portrait-frame${dmgCls}">
+            <img src="${rec.photo}" alt="記録${pad3(rec.id)}" style="${imgStyle}">
+            ${buildSealOverlay(rec.id, rec.sealStyle, rec.redacted)}
+          </div>
+          <div class="dossier-seal-note">※肉体の窓（両眼）は教義に基づき封印済み</div>
+        </div>
+        <div>
+          <table class="dossier-table">
+            <tr><th>記録番号</th><td>第 ${pad3(rec.id)} 柱</td></tr>
+            <tr><th>俗名（享年）</th><td>${rec.name}（当時 ${rec.age}歳）</td></tr>
+            <tr><th>生前の身元</th><td>${rec.background}</td></tr>
+            <tr><th>還御日時</th><td>${rec.date}</td></tr>
+            <tr><th>保管区画</th><td>${rec.ward}</td></tr>
+            <tr><th>奉納部位</th><td>${rec.part}</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="dossier-section-title">生前の様子と御許へお迎えした経緯</h2>
+      <p class="dossier-body">${rec.reason}</p>
+
+      <h2 class="dossier-section-title">記録係・幹部所見</h2>
+      <p class="dossier-body">${rec.note}</p>
+
+      ${rec.handNote ? `<div class="hand-note">${rec.handNote}</div>` : ""}
+      ${rec.redSeal ? `<div class="sacred-seal">${rec.redSeal}</div>` : ""}
+
+      <div class="dossier-nav">
+        ${prevLink}
+        ${nextLink}
+      </div>
+    `;
+  }
+})();

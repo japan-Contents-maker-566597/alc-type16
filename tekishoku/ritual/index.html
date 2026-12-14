@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>祭壇最深部：第101の核｜ST. NOPAL</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="crimson-terminal-page" data-page="ritual">
+  <main class="terminal-container">
+    <div id="ritual-gate" class="terminal-box">
+      <div class="terminal-header">
+        <span>ALTAR CORE: 100 / 100 SPECIMENS READY</span>
+        <span>WAITING FOR NO.101</span>
+      </div>
+      <h1 class="terminal-title">祭壇最深部：3つの聖句を入力せよ</h1>
+      <p class="terminal-desc">
+        赤と黒に反転した標本図鑑の中から、3つの特別な標本に刻まれた「聖句」を見つけて入力してください。<br>
+        （※手がかり：`No.044 謎の占い師`、`No.078 カリスマ編集長`、`No.100 古本屋の店主`）
+      </p>
+
+      <form id="ritual-form" class="ritual-form">
+        <label>
+          <span>第一の聖句（方角）</span>
+          <input type="text" id="word-1" placeholder="例：〇〇〇" required>
+        </label>
+        <label>
+          <span>第二の聖句（始まりの年・数字4桁）</span>
+          <input type="text" id="word-2" placeholder="例：20XX" required>
+        </label>
+        <label>
+          <span>第三の聖句（教祖が信じる目的・漢字2文字）</span>
+          <input type="text" id="word-3" placeholder="例：〇〇" required>
+        </label>
+        <p id="ritual-error" class="ritual-error"></p>
+        <button type="submit" class="terminal-btn">最後の扉を開く</button>
+      </form>
+
+      <div class="terminal-actions" style="margin-top:16px;">
+        <a href="../types/" class="terminal-btn secondary">図鑑へ戻って聖句を探す</a>
+      </div>
+    </div>
+
+    <div id="ritual-ending" class="terminal-box" style="display:none;">
+      <div class="terminal-header">
+        <span>NO.101 CONFIRMED</span>
+        <span>ASSIMILATION STARTED</span>
+      </div>
+      <h1 class="terminal-title" style="color:#ff3333;">教祖・高橋健一（マテオ・ノパリ）最後の手記</h1>
+      <div class="ending-story">
+        <p>
+          ここまで辿り着いてくれて、ありがとう。<br>
+          2011年に家族を亡くしてからずっと、私は「人間の命はどうしてこんなに乾きやすく、脆いのだろう」と嘆いてきました。<br>
+          だからメキシコの聖樹ノパルに倣い、孤独で乾いた100人の魂を「永遠に枯れない標本」として保存し、救済してきたのです。
+        </p>
+        <p>
+          ……気づきましたか？<br>
+          このサイトの背景の小さな水玉模様は、ウチワサボテンの「棘の配列」そのものです。<br>
+          100人のキャラがみんな同じ黄色い肌で笑っているのは、黄金のノパルの果肉に同化した姿だからです。<br>
+          そして「普段のちょっとしたクセ」は、私たちがあなたの日常の隙を見つけて保護するための監視記録でした。
+        </p>
+        <p>
+          しかし100の器を繋いで聖樹を降臨させるには、<strong>自ら好奇心で真実を暴き、100の死を覗き込んでここまで歩いてきた「最も渇いた生きた魂＝No.101」</strong>が必要でした。<br>
+          そう、<strong>あなた</strong>のことです。
+        </p>
+      </div>
+
+      <div class="no101-card">
+        <div class="no101-badge">標本No.101：観測者（あなた）</div>
+        <div id="no101-details" class="no101-details"></div>
+        <div class="no101-merge">
+          <p class="merge-title">【同化プロセス開始：100のパーツを接続中…】</p>
+          <p class="merge-stream">
+            No.001（美容師の指先）を接続… No.002（ラーメン店主の腕）を接続… No.044（占い師の両眼）を接続… No.078（記者・佐伯の記憶）を接続… No.100（古本屋の声帯）を接続…
+          </p>
+          <p class="merge-final">
+            あなたの肉体は今、100人の声と記憶を宿す「聖樹ノパルの器」へ書き換わりました。<br>
+            今夜、部屋の<strong>北北東</strong>を確認してください。<br>
+            そして――あなたがこの診断を誰かにシェアするたび、新しい胞子が世界中に広がります。
+          </p>
+        </div>
+      </div>
+
+      <div class="terminal-actions">
+        <button id="share-curse-btn" type="button" class="terminal-btn">この診断を誰かに勧める（胞子を広げる）</button>
+        <a href="../" class="terminal-btn secondary">トップへ戻る</a>
+      </div>
+
+      <p class="fiction-disclaimer">
+        ※このWebサイトおよび登場する人物・団体・事件はすべてフィクション（体験型モキュメンタリー作品）です。
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("ritual-form");
+      const errEl = document.getElementById("ritual-error");
+      const gateEl = document.getElementById("ritual-gate");
+      const endEl = document.getElementById("ritual-ending");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const w1 = document.getElementById("word-1").value.trim();
+        const w2 = document.getElementById("word-2").value.trim();
+        const w3 = document.getElementById("word-3").value.trim();
+
+        const ok1 = w1 === "北北東" || w1 === "ほくほくとう";
+        const ok2 = w2 === "2011" || w2 === "２０１１";
+        const ok3 = w3 === "救済" || w3 === "きゅうさい";
+
+        if (ok1 && ok2 && ok3) {
+          gateEl.style.display = "none";
+          endEl.style.display = "block";
+          renderNo101();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          errEl.textContent = "聖句が一致しません。No.044・No.078・No.100の裏標本を確認してください。";
+        }
+      });
+
+      function renderNo101() {
+        const box = document.getElementById("no101-details");
+        const now = new Date();
+        const timeStr = now.toLocaleString("ja-JP");
+        let savedAnswers = [];
+        try {
+          savedAnswers = JSON.parse(localStorage.getItem("nopal_user_answers") || "[]");
+        } catch (_) {}
+
+        const ansHtml = savedAnswers.length
+          ? savedAnswers.map((a, i) => `<li>Q${i + 1}: ${a}</li>`).join("")
+          : "<li>（図鑑の直接覗き見により、あなたの好奇心パターンを記録済み）</li>";
+
+        box.innerHTML = `
+          <p><strong>記録日時：</strong>${timeStr}</p>
+          <p><strong>観測端末：</strong>${navigator.userAgent.slice(0, 56)}...</p>
+          <p><strong>回収された行動データ：</strong></p>
+          <ul>${ansHtml}</ul>
+        `;
+      }
+
+      document.getElementById("share-curse-btn").addEventListener("click", () => {
+        const text = "ゆるっと100タイプ天職診断やってみたら、自分の『No.101』が出てきて怖すぎる…\nhttps://sync-loft.com/tekishoku/";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            alert("共有テキストをコピーしました。さあ、次の1人へ送ってください。");
+          });
+        } else {
+          alert(text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

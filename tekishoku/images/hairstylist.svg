@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#d1fae5"/>
+  <circle cx="330" cy="82" r="26" fill="#6ee7b7" opacity="0.6"/>
+  <!-- Stylish Jacket & Scarf -->
+  <path d="M80 400 C90 302, 130 282, 200 282 C270 282, 310 302, 320 400 Z" fill="#111827" stroke="#111827" stroke-width="7"/>
+  <path d="M168 282 L200 330 L232 282 Z" fill="#f43f5e" stroke="#111827" stroke-width="6"/>
+  <!-- Neck & Head -->
+  <rect x="178" y="246" width="44" height="42" rx="12" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <ellipse cx="200" cy="180" rx="74" ry="80" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Trendy Spiky Hair -->
+  <path d="M122 152 L106 100 L146 116 L166 68 L198 104 L238 66 L254 114 L294 98 L276 152 C246 126, 154 126, 122 152 Z" fill="#ec4899" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Eyes & Wink/Smirk -->
+  <circle cx="174" cy="176" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="222" cy="176" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="180" cy="176" r="6" fill="#111827"/>
+  <circle cx="226" cy="176" r="6" fill="#111827"/>
+  <path d="M168 218 Q202 246 234 218" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Scissors -->
+  <circle cx="288" cy="348" r="14" fill="none" stroke="#111827" stroke-width="6"/>
+  <circle cx="322" cy="348" r="14" fill="none" stroke="#111827" stroke-width="6"/>
+  <line x1="296" y1="336" x2="328" y2="270" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="314" y1="336" x2="282" y2="270" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+</svg>

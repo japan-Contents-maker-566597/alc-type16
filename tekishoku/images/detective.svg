@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fef9c3"/>
+  <circle cx="72" cy="82" r="24" fill="#fde047" opacity="0.6"/>
+  <!-- Trench Coat & Tie -->
+  <path d="M76 400 C86 300, 128 280, 200 280 C272 280, 314 300, 324 400 Z" fill="#d97706" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="168,280 232,280 200,350" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+  <polygon points="192,284 208,284 214,352 200,368 186,352" fill="#dc2626" stroke="#111827" stroke-width="4"/>
+  <path d="M132 288 L175 348 L142 360 Z" fill="#b45309" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M268 288 L225 348 L258 360 Z" fill="#b45309" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Neck & Head -->
+  <rect x="178" y="246" width="44" height="42" rx="12" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <ellipse cx="200" cy="186" rx="74" ry="76" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Fedora Hat -->
+  <path d="M132 134 C140 80, 260 80, 268 134 Z" fill="#92400e" stroke="#111827" stroke-width="7"/>
+  <rect x="134" y="114" width="132" height="18" fill="#1e293b" stroke="#111827" stroke-width="5"/>
+  <ellipse cx="200" cy="136" rx="102" ry="16" fill="#b45309" stroke="#111827" stroke-width="7"/>
+  <!-- Sharp Detective Eyes -->
+  <circle cx="174" cy="182" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="222" cy="182" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="182" cy="182" r="6" fill="#111827"/>
+  <circle cx="228" cy="182" r="6" fill="#111827"/>
+  <path d="M152 158 L192 164 M246 160 L208 164" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Confident Smirk -->
+  <path d="M170 222 Q204 238 232 216" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Magnifying Glass -->
+  <circle cx="102" cy="274" r="34" fill="#bae6fd" fill-opacity="0.7" stroke="#111827" stroke-width="7"/>
+  <line x1="126" y1="298" x2="152" y2="334" stroke="#78350f" stroke-width="12" stroke-linecap="round"/>
+  <!-- Tequila Shot Glass with Lime -->
+  <polygon points="282,306 324,306 318,364 288,364" fill="#fef08a" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="322" cy="304" r="12" fill="#84cc16" stroke="#111827" stroke-width="5"/>
+</svg>

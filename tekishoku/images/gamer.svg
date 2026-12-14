@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#dbeafe"/>
+  <circle cx="70" cy="80" r="24" fill="#93c5fd" opacity="0.5"/>
+  <circle cx="340" cy="310" r="32" fill="#93c5fd" opacity="0.5"/>
+  <!-- Shoulders / Hoodie -->
+  <path d="M75 400 C85 305, 130 285, 200 285 C270 285, 315 305, 325 400 Z" fill="#6366f1" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M150 288 L200 330 L250 288" fill="#4f46e5" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="178" y="250" width="44" height="46" rx="14" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Headphone band -->
+  <path d="M98 185 C98 85, 302 85, 302 185" fill="none" stroke="#1f2937" stroke-width="18" stroke-linecap="round"/>
+  <path d="M98 185 C98 85, 302 85, 302 185" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+  <!-- Head -->
+  <ellipse cx="200" cy="182" rx="80" ry="86" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Spiky Hair -->
+  <path d="M122 152 L112 110 L146 122 L162 84 L195 112 L226 82 L246 118 L280 108 L278 152 C250 130, 150 130, 122 152 Z" fill="#1f2937" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Headphone cups -->
+  <rect x="86" y="156" width="32" height="62" rx="14" fill="#ec4899" stroke="#111827" stroke-width="7"/>
+  <rect x="282" y="156" width="32" height="62" rx="14" fill="#ec4899" stroke="#111827" stroke-width="7"/>
+  <!-- Mic boom -->
+  <path d="M104 206 Q128 240 170 236" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="172" cy="236" r="8" fill="#1f2937" stroke="#111827" stroke-width="4"/>
+  <!-- Big Simpsons Eyes -->
+  <circle cx="174" cy="176" r="24" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="222" cy="176" r="24" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="180" cy="178" r="6" fill="#111827"/>
+  <circle cx="226" cy="178" r="6" fill="#111827"/>
+  <!-- Nose -->
+  <path d="M196 186 Q216 196 196 206" fill="#fde047" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Grin -->
+  <path d="M164 224 Q202 248 236 220" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Game Controller -->
+  <rect x="130" y="315" width="140" height="62" rx="26" fill="#f8fafc" stroke="#111827" stroke-width="7"/>
+  <path d="M160 338 L160 358 M150 348 L170 348" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="232" cy="340" r="6" fill="#ef4444" stroke="#111827" stroke-width="3"/>
+  <circle cx="248" cy="350" r="6" fill="#22c55e" stroke="#111827" stroke-width="3"/>
+</svg>

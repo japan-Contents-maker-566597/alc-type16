@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fef3c7"/>
+  <circle cx="75" cy="88" r="24" fill="#fcd34d" opacity="0.6"/>
+  <!-- Dark Tee & Apron -->
+  <path d="M75 400 C85 300, 128 280, 200 280 C272 280, 315 300, 325 400 Z" fill="#1f2937" stroke="#111827" stroke-width="7"/>
+  <rect x="135" y="295" width="130" height="105" fill="#dc2626" stroke="#111827" stroke-width="6"/>
+  <!-- Neck & Head -->
+  <rect x="176" y="244" width="48" height="44" rx="12" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <ellipse cx="200" cy="176" rx="76" ry="78" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Headband (Hachimaki) -->
+  <path d="M124 142 C132 94, 268 94, 276 142 Z" fill="#1f2937" stroke="#111827" stroke-width="7"/>
+  <rect x="124" y="130" width="152" height="24" rx="6" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="290" cy="142" r="12" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+  <!-- Determined Eyes & Brows -->
+  <circle cx="174" cy="178" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="222" cy="178" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="180" cy="178" r="6" fill="#111827"/>
+  <circle cx="226" cy="178" r="6" fill="#111827"/>
+  <path d="M154 156 L190 164 M246 156 L210 164" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+  <path d="M168 220 Q200 244 232 220" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+  <!-- Ramen Bowl -->
+  <path d="M136 320 L264 320 C260 374, 232 388, 200 388 C168 388, 140 374, 136 320 Z" fill="#ffffff" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="320" rx="64" ry="12" fill="#f59e0b" stroke="#111827" stroke-width="5"/>
+  <circle cx="232" cy="314" r="10" fill="#ec4899" stroke="#111827" stroke-width="4"/>
+  <line x1="210" y1="316" x2="285" y2="275" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+  <line x1="218" y1="322" x2="292" y2="288" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+</svg>

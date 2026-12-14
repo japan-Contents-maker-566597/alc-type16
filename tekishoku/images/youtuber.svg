@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fce7f3"/>
+  <circle cx="330" cy="84" r="24" fill="#f9a8d4" opacity="0.6"/>
+  <!-- Bright Hoodie -->
+  <path d="M78 400 C88 302, 130 282, 200 282 C270 282, 312 302, 322 400 Z" fill="#3b82f6" stroke="#111827" stroke-width="7"/>
+  <path d="M150 284 L200 328 L250 284" fill="#fde047" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Neck & Head -->
+  <rect x="178" y="246" width="44" height="42" rx="12" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <ellipse cx="200" cy="180" rx="74" ry="78" fill="#fde047" stroke="#111827" stroke-width="7"/>
+  <!-- Backwards Cap -->
+  <path d="M126 144 C132 86, 268 86, 274 144 Z" fill="#ef4444" stroke="#111827" stroke-width="7"/>
+  <path d="M262 128 L312 138 L302 154 L256 144 Z" fill="#dc2626" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Big Excited Eyes & Grin -->
+  <circle cx="174" cy="176" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="222" cy="176" r="22" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+  <circle cx="180" cy="176" r="6" fill="#111827"/>
+  <circle cx="226" cy="176" r="6" fill="#111827"/>
+  <path d="M162 216 Q200 250 238 216 Z" fill="#ffffff" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Vlog Camera -->
+  <rect x="255" y="295" width="76" height="52" rx="10" fill="#1f2937" stroke="#111827" stroke-width="6"/>
+  <circle cx="292" cy="321" r="16" fill="#22d3ee" stroke="#111827" stroke-width="5"/>
+  <circle cx="292" cy="280" r="16" fill="#94a3b8" stroke="#111827" stroke-width="5"/>
+</svg>
