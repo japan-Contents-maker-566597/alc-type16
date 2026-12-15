@@ -205,6 +205,26 @@
 
       if (hitCount) hitCount.textContent = `${filtered.length}件表示（全100柱中）`;
 
+      // Hidden ARG search easter-egg system responses
+      const qLow = q.toLowerCase();
+      const hiddenMsgs = {
+        "000": "【記録〇〇〇：広報用聖歌 原本テープ】音響担当（記録071）により鏡写し処理済み。元の向きを聴くには照合の儀にて記録番号『071』または『鏡写し』をご入力ください。",
+        "101": "【第101柱：待機中】現在、本記録庫を閲覧中の端末より魂の照合を待機しております。",
+        "アトラ": "【アトラ＝ノパリ】一九九八年テピートより拝受。二〇一一年、渋谷本山地下にて沈黙の目覚め。",
+        "のぱる": "【内部用語：のぱる】俗世との縁を断ち、聖樹の御許へ還御いただくこと。",
+        "助けて": "【自動応答】お助けは不要でございます。まもなくお迎えにあがりますので、静かにお待ちください。"
+      };
+      for (const kw of Object.keys(hiddenMsgs)) {
+        if (qLow && qLow.includes(kw.toLowerCase())) {
+          const box = document.createElement("div");
+          box.className = "hand-note";
+          box.style.cssText = "grid-column:1/-1;margin:0 0 12px 0;background:#140707;border-color:#7f1d1d;color:#fca5a5;";
+          box.textContent = hiddenMsgs[kw];
+          grid.appendChild(box);
+          break;
+        }
+      }
+
       filtered.forEach((rec) => {
         const a = document.createElement("a");
         a.className = "cult-card";

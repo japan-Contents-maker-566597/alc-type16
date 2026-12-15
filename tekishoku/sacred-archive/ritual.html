@@ -31,15 +31,28 @@
       </p>
 
       <div style="background:#0a0d0a;border:1px solid #354235;padding:14px;margin:14px 0 18px;">
-        <div style="font-size:12px;color:#9ab098;margin-bottom:8px;">▶ 記録〇〇〇：広報用賛美歌（鏡写し音源）の再生向き切り替え</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <button type="button" id="play-rev-btn" style="background:#1c241c;color:#d4d8d2;border:1px solid #425242;padding:6px 12px;font-size:12px;cursor:pointer;">表の向き（鏡写し）で聴く</button>
-          <button type="button" id="play-fwd-btn" style="background:#2d0e0e;color:#fca5a5;border:1px solid #7f1d1d;padding:6px 12px;font-size:12px;cursor:pointer;">正しき向き（正再生・0.85x）で聴く</button>
+        <div style="font-size:12px;color:#9ab098;margin-bottom:8px;">▶ 記録〇〇〇：広報用賛美歌（鏡写し音源）</div>
+        <div id="hymn-lock-area">
+          <p style="font-size:12px;color:#9ca3af;margin-bottom:8px;line-height:1.6;">
+            ※正しき向き（逆回転解除）での再生は封鎖されております。<br>
+            解除するには、第三区画の<strong>音響編集担当者の記録番号（3桁）</strong>、または教義に記されし処理名をご入力ください。
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <input type="text" id="hymn-unlock-input" placeholder="記録番号3桁 または 処理名…" style="flex:1;min-width:160px;background:#090b09;color:#d4d8d2;border:1px solid #354235;padding:6px 10px;font-size:12px;font-family:inherit;">
+            <button type="button" id="hymn-unlock-btn" style="background:#1c241c;color:#d4d8d2;border:1px solid #425242;padding:6px 12px;font-size:12px;cursor:pointer;">再生機を解除</button>
+          </div>
+          <div id="hymn-unlock-err" style="font-size:11px;color:#f87171;"></div>
         </div>
-        <div id="chant-transcript" style="display:none;font-size:13px;color:#fca5a5;line-height:1.8;border-top:1px dashed #3f1d1d;padding-top:8px;">
-          「ねっこが　かわく　あかい　ちを<br>
-          　ひゃくの　めを　とじ　まだ　たりない<br>
-          　さいごの　ひとりよ　とびらを　あけよ」
+        <div id="hymn-player-area" style="display:none;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" id="play-rev-btn" style="background:#1c241c;color:#d4d8d2;border:1px solid #425242;padding:6px 12px;font-size:12px;cursor:pointer;">表の向き（鏡写し）で聴く</button>
+            <button type="button" id="play-fwd-btn" style="background:#2d0e0e;color:#fca5a5;border:1px solid #7f1d1d;padding:6px 12px;font-size:12px;cursor:pointer;">正しき向き（正再生・0.85x）で聴く</button>
+          </div>
+          <div id="chant-transcript" style="display:none;font-size:13px;color:#fca5a5;line-height:1.8;border-top:1px dashed #3f1d1d;padding-top:8px;">
+            「ねっこが　かわく　あかい　ちを<br>
+            　ひゃくの　めを　とじ　まだ　たりない<br>
+            　さいごの　ひとりよ　とびらを　あけよ」
+          </div>
         </div>
       </div>
 
@@ -115,6 +128,23 @@
       const form = document.getElementById("ritual-form");
       const err = document.getElementById("ritual-err");
       const done = document.getElementById("ritual-done");
+
+      const lockArea = document.getElementById("hymn-lock-area");
+      const playerArea = document.getElementById("hymn-player-area");
+      const unlockBtn = document.getElementById("hymn-unlock-btn");
+      const unlockInput = document.getElementById("hymn-unlock-input");
+      const unlockErr = document.getElementById("hymn-unlock-err");
+      if (unlockBtn && unlockInput) {
+        unlockBtn.addEventListener("click", () => {
+          const v = unlockInput.value.trim();
+          if (v === "071" || v === "71" || v === "鏡写し" || v === "かがみうつし" || v === "逆再生") {
+            if (lockArea) lockArea.style.display = "none";
+            if (playerArea) playerArea.style.display = "block";
+          } else if (unlockErr) {
+            unlockErr.textContent = "一致いたしません。第三区画（071）または教団の教義をお確かめください。";
+          }
+        });
+      }
 
       const revBtn = document.getElementById("play-rev-btn");
       const fwdBtn = document.getElementById("play-fwd-btn");

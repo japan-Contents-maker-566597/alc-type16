@@ -274,12 +274,21 @@
       }
     }
 
-    // 2. Hidden Terminal Trigger on No.44 (fortuneteller)
+    // 2. Hidden Terminal Trigger + subtle uncanny eye-shift on fortuneteller
     if (!isNoriMode && typeId === "fortuneteller") {
       const avatar = document.querySelector(".result-avatar");
       if (avatar) {
         avatar.style.cursor = "pointer";
         avatar.addEventListener("click", openSecretTerminalModal);
+        setInterval(() => {
+          avatar.style.transition = "transform 0.12s ease, filter 0.12s ease";
+          avatar.style.transform = "scale(1.03) translateX(1.5px)";
+          avatar.style.filter = "contrast(120%)";
+          setTimeout(() => {
+            avatar.style.transform = "";
+            avatar.style.filter = "";
+          }, 180);
+        }, 4200);
       }
     }
 
@@ -381,7 +390,7 @@
     }
 
     // 4. SNS Share Buttons (X, Instagram, TikTok)
-    const shareText = `私の天職タイプは【${typeObj.name}】でした！（シンクロ率${typeObj.matchRate}%） #ゆるっと100タイプ天職診断`;
+    const shareText = `私のゆるっと天職診断は【${typeObj.name}】（シンクロ率${typeObj.matchRate}%）でした！\n友達と被ったら奇跡レベルｗ あなたはどれ？👇\n#ゆるっと100タイプ天職診断`;
     const shareUrl = window.location.origin + window.location.pathname;
     const xBtn = document.getElementById("share-x-btn");
     const igBtn = document.getElementById("share-ig-btn");
