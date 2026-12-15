@@ -28,15 +28,15 @@
     const feedEl = document.getElementById("x-realtime-feed");
     if (feedEl) {
       const normalPosts = [
-        { init: "K", bg: "#fde047", name: "けんた", handle: "@kenta_0928", body: "ゆるっと100タイプ天職診断やったら『カリスマ美容師』だったｗ 当たりすぎて草 #ゆるっと100タイプ天職診断", likes: 128, rt: 24 },
-        { init: "R", bg: "#22d3ee", name: "りょう", handle: "@ryo_gamer", body: "100タイプ全部カートゥーンの絵柄違うの凄すぎ。図鑑眺めてるだけで時間溶けるｗ", likes: 312, rt: 51 },
-        { init: "H", bg: "#4ade80", name: "はる", handle: "@haru_run", body: "相性のいい相手タップするとそのまま詳細見れるの便利！みんな自分の相棒見つけて〜", likes: 88, rt: 12 },
-        { init: "A", bg: "#fb923c", name: "あおい", handle: "@aoi_cafe", body: "飲み会でみんなにやらせたら全員違う職業出てめっちゃ盛り上がったｗ", likes: 74, rt: 15 },
-        { init: "S", bg: "#a78bfa", name: "しゅん", handle: "@shun_works", body: "BGMポップで耳に残るなｗ 友達とシェアカード送り合ってる", likes: 95, rt: 18 }
+        { avatar: "assets/avatars/av_1.jpg", name: "けんた", handle: "@kenta_0928", body: "ゆるっと100タイプ天職診断やったら『カリスマ美容師』だったｗ 当たりすぎて草 #ゆるっと100タイプ天職診断", likes: 128, rt: 24 },
+        { avatar: "assets/avatars/av_2.jpg", name: "りょう", handle: "@ryo_gamer", body: "100タイプ全部カートゥーンの絵柄違うの凄すぎ。図鑑眺めてるだけで時間溶けるｗ", likes: 312, rt: 51 },
+        { avatar: "assets/avatars/av_3.jpg", name: "はる", handle: "@haru_run", body: "相性のいい相手タップするとそのまま詳細見れるの便利！みんな自分の相棒見つけて〜", likes: 88, rt: 12 },
+        { avatar: "assets/avatars/av_2.jpg", name: "あおい", handle: "@aoi_cafe", body: "飲み会でみんなにやらせたら全員違う職業出てめっちゃ盛り上がったｗ", likes: 74, rt: 15 },
+        { avatar: "assets/avatars/av_1.jpg", name: "しゅん", handle: "@shun_works", body: "BGMちょっと不気味でクセになるなｗ 友達とシェアカード送り合ってる", likes: 95, rt: 18 }
       ];
       const eeriePosts = [
-        { init: "?", bg: "#e5e7eb", name: "名無しの視聴者", handle: "@mimi_check", body: "ねえこれ右上のBGM、録音して逆再生してみたんだけど…女の人の声で何か言ってない？怖くなってきた", href: "terms/", likes: 19, rt: 7 },
-        { init: "!", bg: "#fecaca", name: "通りすがりのK", handle: "@k_dev_log", body: "利用規約の一番下にある『検証記録_bk』っていう謎のリンク、誰が仕込んだの？開いたら変な記者のブログ出てきたんだが…", href: "terms/", likes: 11, rt: 4 }
+        { avatar: "assets/avatars/av_4.jpg", name: "名無しの視聴者", handle: "@mimi_check", body: "ねえこれ右上のBGM、録音して逆再生してみたんだけど…女の人の声で何か言ってない？怖くなってきた", href: "terms/", likes: 19, rt: 7 },
+        { avatar: "assets/avatars/av_4.jpg", name: "通りすがりのK", handle: "@k_dev_log", body: "利用規約の一番下にある『検証記録_bk』っていう謎のリンク、誰が仕込んだの？開いたら変な記者のブログ出てきたんだが…", href: "terms/", likes: 11, rt: 4 }
       ];
       let feedItems = [
         { ...normalPosts[0], mins: 1 },
@@ -54,7 +54,7 @@
         const rows = feedItems.map((p) => {
           const timeStr = p.mins === 0 ? "たった今" : `${p.mins}分`;
           const inner = `
-            <div class="x-tweet-avatar" style="background:${p.bg};">${p.init}</div>
+            <img class="x-tweet-avatar" src="${p.avatar}" alt="${p.name}" loading="lazy">
             <div class="x-tweet-main">
               <div class="x-tweet-head">
                 <span class="x-tweet-name">${p.name}</span>
