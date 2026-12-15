@@ -255,11 +255,17 @@
     btn.id = "nopal-bgm-toggle";
     btn.type = "button";
     const isCult = currentMode === "cult";
-    btn.style.cssText = isCult
-      ? "position:fixed;top:36px;right:14px;z-index:9999;background:#160808;color:#d6b8b8;border:1px solid #592020;padding:7px 13px;font-size:12px;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.6);"
-      : "position:fixed;top:12px;right:12px;z-index:9999;background:#ffffff;color:#1e293b;border:2px solid #0f172a;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:2px 2px 0 #0f172a;";
+    const headerNav = !isCult ? document.querySelector(".header-nav") : null;
+    if (headerNav) {
+      btn.style.cssText = "background:#ffffff;color:#1e293b;border:2px solid #0f172a;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:2px 2px 0 #0f172a;white-space:nowrap;flex-shrink:0;";
+      headerNav.insertBefore(btn, headerNav.firstChild);
+    } else {
+      btn.style.cssText = isCult
+        ? "position:fixed;top:36px;right:14px;z-index:9999;background:#160808;color:#d6b8b8;border:1px solid #592020;padding:7px 13px;font-size:12px;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.6);"
+        : "position:fixed;top:12px;right:12px;z-index:9999;background:#ffffff;color:#1e293b;border:2px solid #0f172a;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:2px 2px 0 #0f172a;";
+      document.body.appendChild(btn);
+    }
     btn.addEventListener("click", toggle);
-    document.body.appendChild(btn);
     updateToggleUI();
 
     if (sessionStorage.getItem("nopal_bgm_on") === "1") {
