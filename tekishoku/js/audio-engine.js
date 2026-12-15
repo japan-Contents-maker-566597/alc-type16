@@ -369,29 +369,85 @@
     const audioCtx = ensureCtx();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-    // Tape hiss + muffled low voice-like hum for recovered audio records
-    const bufSize = audioCtx.sampleRate * 3.5;
+    const dur = 3.6;
+
+    // 1. Continuous analog cassette tape hiss + 60Hz room hum
+    const bufSize = Math.floor(audioCtx.sampleRate * dur);
     const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
     const data = noiseBuf.getChannelData(0);
+    let lastOut = 0;
     for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.04;
+      const white = Math.random() * 2 - 1;
+      lastOut = (lastOut + 0.04 * white) / 1.04;
+      data[i] = lastOut * 0.45 + white * 0.035;
     }
     const noise = audioCtx.createBufferSource();
     noise.buffer = noiseBuf;
+
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 180;
     const lp = audioCtx.createBiquadFilter();
-    lp.type = "bandpass";
-    lp.frequency.value = 640;
+    lp.type = "lowpass";
+    lp.frequency.value = 2600;
     const ng = audioCtx.createGain();
-    ng.gain.setValueAtTime(0.35, now);
-    ng.gain.exponentialRampToValueAtTime(0.01, now + 3.4);
-    noise.connect(lp);
+    ng.gain.setValueAtTime(0.01, now);
+    ng.gain.linearRampToValueAtTime(0.26, now + 0.12);
+    ng.gain.setValueAtTime(0.24, now + dur - 0.25);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    noise.connect(hp);
+    hp.connect(lp);
     lp.connect(ng);
     ng.connect(audioCtx.destination);
     noise.start(now);
 
-    [175, 162, 148, 130].forEach((f, idx) => {
-      playTone(audioCtx, f, now + 0.3 + idx * 0.72, 0.55, "sawtooth", 0.032);
-    });
+    // 2. Subtle 60Hz electrical room hum
+    const hum = audioCtx.createOscillator();
+    const humG = audioCtx.createGain();
+    hum.type = "sine";
+    hum.frequency.value = 60;
+    humG.gain.setValueAtTime(0.05, now);
+    humG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    hum.connect(humG);
+    humG.connect(audioCtx.destination);
+    hum.start(now);
+    hum.stop(now + dur);
+
+    // 3. Muffled speech-like formant murmur (sweeping bandpass-filtered breath/noise, no beeps)
+    const murmur = audioCtx.createBufferSource();
+    murmur.buffer = noiseBuf;
+    const formant = audioCtx.createBiquadFilter();
+    formant.type = "bandpass";
+    formant.Q.value = 5.5;
+    formant.frequency.setValueAtTime(420, now + 0.3);
+    formant.frequency.linearRampToValueAtTime(780, now + 0.9);
+    formant.frequency.linearRampToValueAtTime(340, now + 1.5);
+    formant.frequency.linearRampToValueAtTime(660, now + 2.2);
+    formant.frequency.linearRampToValueAtTime(290, now + 3.0);
+    const mg = audioCtx.createGain();
+    mg.gain.setValueAtTime(0.001, now);
+    mg.gain.linearRampToValueAtTime(0.32, now + 0.45);
+    mg.gain.linearRampToValueAtTime(0.08, now + 1.15);
+    mg.gain.linearRampToValueAtTime(0.38, now + 1.85);
+    mg.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
+    murmur.connect(formant);
+    formant.connect(mg);
+    mg.connect(audioCtx.destination);
+    murmur.start(now);
+
+    // 4. Mechanical cassette stop click at end
+    const click = audioCtx.createOscillator();
+    const clickG = audioCtx.createGain();
+    click.type = "square";
+    click.frequency.setValueAtTime(140, now + 3.38);
+    click.frequency.exponentialRampToValueAtTime(42, now + 3.43);
+    clickG.gain.setValueAtTime(0.16, now + 3.38);
+    clickG.gain.exponentialRampToValueAtTime(0.0001, now + 3.44);
+    click.connect(clickG);
+    clickG.connect(audioCtx.destination);
+    click.start(now + 3.38);
+    click.stop(now + 3.45);
   }
 
   window.NopalAudio = {
