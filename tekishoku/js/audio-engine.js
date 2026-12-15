@@ -135,7 +135,19 @@
     const now = audioCtx.currentTime + 0.05;
     const src = audioCtx.createBufferSource();
     src.buffer = buffer;
-    src.playbackRate.value = rate;
+    src.playbackRate.setValueAtTime(rate, now);
+    let lfo = null;
+    if (isCult) {
+      // Unstable tape speed drag & uneven flutter
+      lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.type = "sine";
+      lfo.frequency.value = 0.35 + Math.random() * 0.45;
+      lfoGain.gain.value = 0.045;
+      lfo.connect(lfoGain);
+      lfoGain.connect(src.playbackRate);
+      lfo.start(now);
+    }
 
     // Vintage tape / distant speaker filter + subtle haunting echo
     const hp = audioCtx.createBiquadFilter();
@@ -163,7 +175,11 @@
     echoGain.connect(audioCtx.destination);
 
     src.onended = function () {
+      if (lfo) {
+        try { lfo.stop(); } catch (_) {}
+      }
       voiceActive = false;
+      if (customSource === src) customSource = null;
     };
     src.start(now);
     customSource = src;
@@ -186,14 +202,53 @@
     return melody.length * step * 1000;
   }
 
+  function playSlidingTone(audioCtx, freqStart, freqEnd, startTime, duration, type, volume) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freqStart, startTime);
+    osc.frequency.linearRampToValueAtTime(freqEnd, startTime + duration);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + Math.min(0.35, duration * 0.3));
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
   function scheduleCultBar(audioCtx) {
-    const now = audioCtx.currentTime + 0.05;
-    playTone(audioCtx, 65.41, now, 8.2, "sawtooth", 0.025);
-    playTone(audioCtx, 68.80, now, 8.2, "sine", 0.040); // unsettling beating
-    playTone(audioCtx, 246.94, now + 1.8, 1.5, "sine", 0.022);
-    playTone(audioCtx, 233.08, now + 5.2, 1.8, "sine", 0.022);
-    playVintageVoice(audioCtx, customBuffer || synthBuffer, 0.91, 0.72, true);
-    return 8400;
+    const now = audioCtx.currentTime + 0.04;
+    const nextMs = Math.floor(2600 + Math.random() * 4800); // Irregular tempo (2.6s - 7.4s)
+    const durSec = nextMs / 1000 + 0.6;
+
+    // Drifting low dissonant drones with pitch sag (sickening tape stretch)
+    const baseLow = 58 + Math.random() * 9;
+    playSlidingTone(audioCtx, baseLow, baseLow * (0.94 + Math.random() * 0.04), now, durSec, "sawtooth", 0.022);
+    playSlidingTone(audioCtx, baseLow + 3.4, baseLow + 1.8 + Math.random() * 2.5, now, durSec, "sine", 0.038);
+
+    // Unpredictable off-grid tritone / minor-2nd whispers & tinnitus pulses
+    const pulseCount = 2 + Math.floor(Math.random() * 4);
+    const dissonantPool = [185.0, 196.0, 207.65, 233.08, 246.94, 277.18, 311.13];
+    for (let i = 0; i < pulseCount; i++) {
+      const offset = Math.random() * (nextMs / 1000 - 0.5);
+      const pDur = 0.35 + Math.random() * 1.9;
+      const f = dissonantPool[Math.floor(Math.random() * dissonantPool.length)] * (0.97 + Math.random() * 0.06);
+      playSlidingTone(audioCtx, f, f * (0.93 + Math.random() * 0.05), now + offset, pDur, Math.random() < 0.35 ? "triangle" : "sine", 0.018);
+    }
+
+    // Faint erratic high-pitched ear-ringing spike
+    if (Math.random() < 0.55) {
+      const ringOffset = Math.random() * (nextMs / 1000 - 0.4);
+      playSlidingTone(audioCtx, 1890 + Math.random() * 240, 1820, now + ringOffset, 0.9 + Math.random() * 1.1, "sine", 0.006);
+    }
+
+    // Voice chant with slightly unstable playback rate
+    if (Math.random() < 0.78) {
+      const erraticRate = 0.82 + Math.random() * 0.11;
+      playVintageVoice(audioCtx, customBuffer || synthBuffer, erraticRate, 0.70, true);
+    }
+    return nextMs;
   }
 
   async function startLoop() {
