@@ -244,6 +244,12 @@ h3.heisei-h3 {
 
 .bbs-entry {
   margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted #cccccc;
+}
+.bbs-entry:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
 }
 
 .bbs-header {

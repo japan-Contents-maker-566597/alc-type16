@@ -4,119 +4,888 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>おしえて！匿名相談室（アーカイブ）｜恋愛・家族・人間関係</title>
+  <title>おしえて！匿名相談室｜恋愛・家族・ご近所・暮らしのQ&amp;A掲示板</title>
   <style>
-    body { font-family: "Hiragino Kaku Gothic ProN", sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; line-height: 1.75; font-size: 14px; }
-    .bar { background: #1e3a8a; color: #ffffff; padding: 10px 16px; font-weight: bold; font-size: 15px; }
-    .wrap { max-width: 760px; margin: 20px auto; padding: 0 12px 48px; }
-    .thread { background: #ffffff; border: 1px solid #d1d5db; padding: 18px; margin-bottom: 20px; border-radius: 4px; }
-    .thread-title { font-size: 16px; font-weight: bold; color: #1e3a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 12px; }
-    .res { padding: 10px 0; border-bottom: 1px dashed #e5e7eb; }
+    :root {
+      --bg: #eef1f5;
+      --card: #ffffff;
+      --border: #d1d5db;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --accent: #0f766e;
+      --muted: #6b7280;
+      --text: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Global Header */
+    .site-header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+    .brand-badge {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: #fde68a;
+    }
+    .search-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-box input {
+      width: 220px;
+      padding: 6px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    .search-box button {
+      padding: 6px 12px;
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .search-box button:hover { background: #d97706; }
+
+    /* Sub Nav / Categories */
+    .sub-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .cat-tab {
+      display: inline-block;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: #374151;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+    }
+    .cat-tab:hover { background: #f3f4f6; }
+    .cat-tab.active {
+      color: var(--navy);
+      font-weight: bold;
+      border-bottom-color: var(--navy);
+    }
+
+    /* Breadcrumb & Archive Notice */
+    .top-meta {
+      max-width: 1040px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .archive-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #78350f;
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Main 2-Column Layout */
+    .layout {
+      max-width: 1040px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .search-box input { width: 160px; }
+    }
+
+    /* Thread Index Box */
+    .index-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .index-box-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+      margin: 0 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12.5px;
+    }
+    .index-list li::before { content: "▸ "; color: #9ca3af; }
+
+    /* Thread Card */
+    .thread {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .thread-head {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 13px 18px;
+    }
+    .thread-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .tag {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 1px 7px;
+      border-radius: 2px;
+      font-weight: bold;
+    }
+    .tag-urgent {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .tag-closed {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+    .thread-stats {
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .thread-title {
+      font-size: 16.5px;
+      font-weight: bold;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Post / Res */
+    .res-list { padding: 4px 18px 14px; }
+    .res {
+      padding: 13px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
     .res:last-child { border-bottom: none; }
-    .meta { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
-    .author { color: #047857; font-weight: bold; }
-    .warn-note { font-size: 12px; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; margin-top: 10px; }
+    .res.op {
+      background: #fdfdfd;
+      border-bottom: 2px solid #e2e8f0;
+      margin: 0 -18px;
+      padding: 14px 18px;
+    }
+    .res-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .res-num {
+      font-weight: bold;
+      color: #374151;
+      background: #f3f4f6;
+      padding: 0 6px;
+      border-radius: 2px;
+    }
+    .author {
+      color: #047857;
+      font-weight: bold;
+    }
+    .author.op-badge::after {
+      content: "質問者";
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      background: #0f766e;
+      color: #ffffff;
+      padding: 0 5px;
+      border-radius: 2px;
+      font-weight: normal;
+      vertical-align: middle;
+    }
+    .uid {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .res p {
+      margin: 0 0 8px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .res p:last-child { margin-bottom: 0; }
+    .anchor {
+      color: #1d4ed8;
+      font-weight: bold;
+      background: #eff6ff;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .res-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .like-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .like-btn:hover { background: #f1f5f9; }
+    .like-btn.voted {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+    .deleted-res {
+      color: #9ca3af;
+      font-style: italic;
+      font-size: 12.5px;
+      background: #f9fafb;
+      padding: 8px 12px;
+      border-radius: 3px;
+      border: 1px dashed #d1d5db;
+    }
+    .warn-note {
+      font-size: 12px;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      margin-top: 10px;
+      border-radius: 3px;
+    }
+    .thread-footer-bar {
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      padding: 9px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Sidebar */
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .side-head {
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    .side-body { padding: 12px 14px; font-size: 12.5px; }
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rank-list li {
+      padding: 7px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      line-height: 1.45;
+    }
+    .rank-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .rank-num {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .rank-num.top { background: #1e3a8a; color: #ffffff; }
+    .archive-months {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .footer-area {
+      max-width: 1040px;
+      margin: 0 auto 36px;
+      padding: 16px;
+      border-top: 1px solid #d1d5db;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="bar">おしえて！匿名相談室（過去ログ閲覧専用）</div>
-  <div class="wrap">
-    <div class="thread" id="couple">
-      <div class="thread-title">【相談】彼女が急に部屋の方角を気にしてサボテンを買い始めました</div>
-      <div class="res">
-        <div class="meta">1：<span class="author">拓海（25歳・会社員）</span> 2026/10/18 22:14</div>
-        <p>同棲中の彼女（七海）が、先週SNSの適職診断をやったあたりから様子がおかしいです。急に家具を動かして「北北東」の角にサボテンの鉢を3つも並べ始めました。話しかけても「心が乾いてるから」と笑うだけで不気味です。</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">おしえて！匿名相談室</span>
+        <span class="brand-badge">過去ログ閲覧専用</span>
       </div>
-      <div class="res">
-        <div class="meta">2：<span class="author">通りすがり</span> 2026/10/18 22:39</div>
-        <p>それ、渋谷区緑ヶ丘にあるなんとか教会ってやつじゃない？友達も緑の小物集め始めてから連絡取れなくなったよ。</p>
-      </div>
-      <div class="res">
-        <div class="meta">3：<span class="author">拓海（25歳・会社員）</span> 2026/10/21 19:02</div>
-        <p>昨日ついに彼女が部屋からいなくなりました。机の上に渋谷の教会の案内ビラが残っていました。今から直接乗り込んで連れ戻してきます。</p>
-      </div>
-      <div class="res">
-        <div class="meta">4：<span class="author">名無しの羊</span> 2026/10/22 03:11</div>
-        <p>&gt;&gt;3 素敵な方ですね。お二人とも、先ほどとても穏やかな顔で御許へ還御されましたよ。ご心配には及びません。</p>
-      </div>
+      <form class="search-box" id="bbs-search-form">
+        <input type="text" id="bbs-search-input" placeholder="スレッド内キーワード検索…">
+        <button type="submit">検索</button>
+      </form>
     </div>
+  </header>
 
-    <div class="thread" id="daughter">
-      <div class="thread-title">【助けて】娘が変な団体にハマって家を出たまま帰りません</div>
-      <div class="res">
-        <div class="meta">1：<span class="author">50代父親</span> 2026/11/02 15:40</div>
-        <p>就職活動で悩んでいた娘が、SNSで知り合った「優しい社会人サークル」に通うようになり、先月から音信不通です。電話に出たと思ったら「お父さんも仕事ばかりで心が乾いているね、今すぐ迎えに行かせるよ」と別人のような声で言われました。</p>
-      </div>
-      <div class="res">
-        <div class="meta">2：<span class="author">匿名</span> 2026/11/02 17:12</div>
-        <p>警察に相談した方がいいですよ！相手が家に来るなら絶対にドア開けちゃダメです。</p>
-      </div>
-      <div class="res">
-        <div class="meta">3：<span class="author">50代父親</span> 2026/11/03 00:45</div>
-        <p>今、娘本人が見知らぬ若い男女を連れて家の前に来ています。娘の顔を見たらほっとしてしまって、今から玄関を開けて話し合います。娘を信じてみます。</p>
-      </div>
-      <div class="warn-note">※このスレッドの投稿者（ID: f9a21）は2026/11/03以降アクセスがありません。</div>
+  <nav class="sub-nav" aria-label="カテゴリ">
+    <div class="sub-nav-inner">
+      <button type="button" class="cat-tab active" data-cat="all">すべて表示 (5)</button>
+      <button type="button" class="cat-tab" data-cat="love">恋愛・同棲</button>
+      <button type="button" class="cat-tab" data-cat="family">家族・失踪</button>
+      <button type="button" class="cat-tab" data-cat="neighbor">ご近所・怪異</button>
+      <button type="button" class="cat-tab" data-cat="net">ネット・噂</button>
     </div>
+  </nav>
 
-    <div class="thread" id="gathering">
-      <div class="thread-title">もう疲れました。静かに旅立てる集まりを知りませんか</div>
-      <div class="res">
-        <div class="meta">1：<span class="author">匿名希望</span> 2026/11/14 02:18</div>
-        <p>誰にも迷惑をかけず、ただ静かにすべてを終わらせたいです。同じ気持ちの人と最後に少しだけ話してから旅立ちたい。</p>
-      </div>
-      <div class="res">
-        <div class="meta">2：<span class="author">匿名B</span> 2026/11/14 02:44</div>
-        <p>わかります。私も今週末に都内で数人で集まる予定です。</p>
-      </div>
-      <div class="res">
-        <div class="meta">3：<span class="author">渋谷・青年部</span> 2026/11/14 03:05</div>
-        <p>お二方とも、よろしければ私どもがご案内いたします。痛みも苦しみもなく、永遠に枯れない緑の安らぎへお連れできますよ。まずはDMをお送りいたしましたので、渋谷の礼拝堂までお越しください。</p>
-      </div>
-      <div class="res">
-        <div class="meta">4：<span class="author">匿名希望</span> 2026/11/14 03:22</div>
-        <p>ありがとうございます。本当に優しい方ですね。これから向かいます。</p>
-      </div>
+  <div class="top-meta">
+    <div class="breadcrumb">
+      <a href="#top">トップ</a> &gt; <a href="#top">カテゴリ一覧</a> &gt; 2026年10月〜12月 過去ログアーカイブ
     </div>
-
-    <div class="thread" id="neighbor">
-      <div class="thread-title">【至急】上の階の住人が消えたあと、夜中に鉢を動かす音がします</div>
-      <div class="res">
-        <div class="meta">1：<span class="author">世田谷201</span> 2026/11/28 02:41</div>
-        <p>先月から上の階の人が急に音信不通で、管理会社が鍵を開けたら部屋はもぬけの殻だったそうです。ただ、北北東の隅に黒い鉢が1つだけ残っていて、夜中になるとそこから「ぎしぎし」と何かが伸びるような音がします。</p>
-      </div>
-      <div class="res">
-        <div class="meta">2：<span class="author">通りすがり</span> 2026/11/28 03:10</div>
-        <p>それ、今どこに住んでるのか教えてもらえます？</p>
-      </div>
-      <div class="res">
-        <div class="meta">3：<span class="author">世田谷201</span> 2026/11/28 03:18</div>
-        <p>え、なんでですか？世田谷の古いアパートですけど…</p>
-      </div>
-      <div class="res">
-        <div class="meta">4：<span class="author">無記名</span> 2026/11/28 03:29</div>
-        <p>&gt;&gt;3 ありがとうございます。いま下でお待ちしております。</p>
-      </div>
+    <div class="archive-banner">
+      <span><strong>【お知らせ】</strong> 本掲示板は2026年12月をもって新規投稿受付を終了し、過去ログ閲覧専用（アーカイブ）へ移行しました。</span>
+      <span id="filter-status" style="font-weight:bold;"></span>
     </div>
-
-    <div class="thread" id="lie">
-      <div class="thread-title">最近ネットで見た変な診断サイトの話</div>
-      <div class="res">
-        <div class="meta">1：<span class="author">名無し</span> 2026/12/06 21:11</div>
-        <p>フリー記者のブログで「渋谷の変な団体が100人集めてる」って書いてあったけど、あれ本当なのかな？</p>
-      </div>
-      <div class="res">
-        <div class="meta">2：<span class="author">匿名</span> 2026/12/06 21:24</div>
-        <p>あれ書いた記者、昔から嘘ばっかりついてる頭のおかしい人だよ。どこに住んでるのか知ってる人いたら教えてください。</p>
-      </div>
-      <div class="res">
-        <div class="meta">3：<span class="author">通りすがり</span> 2026/12/06 21:49</div>
-        <p>嘘ついてるのかどうか直接確かめたいので、自宅の住所わかる人いませんか？</p>
-      </div>
-    </div>
-
-    <p style="font-size:12px;color:#6b7280;text-align:center;">
-      関連調査メモ：<a href="matome.html">都内連続失踪・未解決まとめ（個人メモ）</a> ／ <a href="https://sync-loft.com/saeki-report/" target="_blank" rel="noopener">佐伯の取材メモ</a>
-    </p>
   </div>
+
+  <div class="layout" id="top">
+    <main>
+      <div class="index-box">
+        <p class="index-box-title">■ 収録スレッド一覧（クリックで該当スレッドへ移動）</p>
+        <ul class="index-list">
+          <li><a href="#couple">彼女が急に部屋の方角を気にしてサボテンを買い始めました (4)</a></li>
+          <li><a href="#daughter">【助けて】娘が変な団体にハマって家を出たまま帰りません (4)</a></li>
+          <li><a href="#gathering">もう疲れました。静かに旅立てる集まりを知りませんか (4)</a></li>
+          <li><a href="#neighbor">【至急】上の階の住人が消えたあと、夜中に鉢を動かす音がします (4)</a></li>
+          <li><a href="#lie">最近ネットで見た変な診断サイトの話 (3)</a></li>
+        </ul>
+      </div>
+
+      <!-- Thread 1 -->
+      <article class="thread" id="couple" data-cat="love">
+        <div class="thread-head">
+          <div class="thread-badges">
+            <span class="tag">恋愛・同棲</span>
+            <span class="tag tag-closed">解決・受付終了</span>
+            <span class="thread-stats">閲覧: 14,820 ／ レス: 4</span>
+          </div>
+          <h2 class="thread-title">【相談】彼女が急に部屋の方角を気にしてサボテンを買い始めました</h2>
+        </div>
+        <div class="res-list">
+          <div class="res op">
+            <div class="res-meta">
+              <span class="res-num">1</span>
+              <span class="author op-badge">拓海（25歳・会社員）</span>
+              <span>2026/10/18(日) 22:14:09</span>
+              <span class="uid">ID:tK9m2Qp1</span>
+            </div>
+            <p>同棲中の彼女（七海）が、先週SNSの適職診断をやったあたりから様子がおかしいです。急に家具を動かして「北北東」の角にサボテンの鉢を3つも並べ始めました。話しかけても「心が乾いてるから」と笑うだけで不気味です。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="18">参考になった (18)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">2</span>
+              <span class="author">通りすがり</span>
+              <span>2026/10/18(日) 22:39:42</span>
+              <span class="uid">ID:pW4xL8n0</span>
+            </div>
+            <p>それ、渋谷区緑ヶ丘にあるなんとか教会ってやつじゃない？友達も緑の小物集め始めてから連絡取れなくなったよ。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="31">参考になった (31)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">3</span>
+              <span class="author op-badge">拓海（25歳・会社員）</span>
+              <span>2026/10/21(水) 19:02:15</span>
+              <span class="uid">ID:tK9m2Qp1</span>
+            </div>
+            <p>昨日ついに彼女が部屋からいなくなりました。机の上に渋谷の教会の案内ビラが残っていました。今から直接乗り込んで連れ戻してきます。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="9">参考になった (9)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">4</span>
+              <span class="author">名無しの羊</span>
+              <span>2026/10/22(木) 03:11:58</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p><span class="anchor">&gt;&gt;3</span> 素敵な方ですね。お二人とも、先ほどとても穏やかな顔で御許へ還御されましたよ。ご心配には及びません。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="0">参考になった (0)</button>
+            </div>
+          </div>
+        </div>
+        <div class="thread-footer-bar">
+          <span>このスレッドは過去ログ倉庫に格納されています</span>
+          <a href="#top">▲ ページ上部へ</a>
+        </div>
+      </article>
+
+      <!-- Thread 2 -->
+      <article class="thread" id="daughter" data-cat="family">
+        <div class="thread-head">
+          <div class="thread-badges">
+            <span class="tag">家族・失踪</span>
+            <span class="tag tag-urgent">緊急相談</span>
+            <span class="thread-stats">閲覧: 22,410 ／ レス: 4</span>
+          </div>
+          <h2 class="thread-title">【助けて】娘が変な団体にハマって家を出たまま帰りません</h2>
+        </div>
+        <div class="res-list">
+          <div class="res op">
+            <div class="res-meta">
+              <span class="res-num">1</span>
+              <span class="author op-badge">50代父親</span>
+              <span>2026/11/02(月) 15:40:21</span>
+              <span class="uid">ID:f9a21Lm8</span>
+            </div>
+            <p>就職活動で悩んでいた娘が、SNSで知り合った「優しい社会人サークル」に通うようになり、先月から音信不通です。電話に出たと思ったら「お父さんも仕事ばかりで心が乾いているね、今すぐ迎えに行かせるよ」と別人のような声で言われました。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="45">参考になった (45)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">2</span>
+              <span class="author">匿名</span>
+              <span>2026/11/02(月) 17:12:04</span>
+              <span class="uid">ID:rQ7vN3k2</span>
+            </div>
+            <p>警察に相談した方がいいですよ！相手が家に来るなら絶対にドア開けちゃダメです。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="62">参考になった (62)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">3</span>
+              <span class="author op-badge">50代父親</span>
+              <span>2026/11/03(火) 00:45:33</span>
+              <span class="uid">ID:f9a21Lm8</span>
+            </div>
+            <p>今、娘本人が見知らぬ若い男女を連れて家の前に来ています。娘の顔を見たらほっとしてしまって、今から玄関を開けて話し合います。娘を信じてみます。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="3">参考になった (3)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">4</span>
+              <span class="author">管理人</span>
+              <span>2026/11/03(火) 09:15:00</span>
+              <span class="uid">ID:admin001</span>
+            </div>
+            <div class="deleted-res">※このレスは外部からの削除要請（個人情報記載の恐れ）により非表示となりました。</div>
+          </div>
+          <div class="warn-note">※このスレッドの投稿者（ID: f9a21Lm8）は2026/11/03 00:45以降アクセスがありません。</div>
+        </div>
+        <div class="thread-footer-bar">
+          <span>このスレッドは過去ログ倉庫に格納されています</span>
+          <a href="#top">▲ ページ上部へ</a>
+        </div>
+      </article>
+
+      <!-- Thread 3 -->
+      <article class="thread" id="gathering" data-cat="family">
+        <div class="thread-head">
+          <div class="thread-badges">
+            <span class="tag">悩み・人生相談</span>
+            <span class="tag tag-closed">受付終了</span>
+            <span class="thread-stats">閲覧: 8,194 ／ レス: 4</span>
+          </div>
+          <h2 class="thread-title">もう疲れました。静かに旅立てる集まりを知りませんか</h2>
+        </div>
+        <div class="res-list">
+          <div class="res op">
+            <div class="res-meta">
+              <span class="res-num">1</span>
+              <span class="author op-badge">匿名希望</span>
+              <span>2026/11/14(土) 02:18:51</span>
+              <span class="uid">ID:h7U2cB9q</span>
+            </div>
+            <p>誰にも迷惑をかけず、ただ静かにすべてを終わらせたいです。同じ気持ちの人と最後に少しだけ話してから旅立ちたい。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="4">参考になった (4)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">2</span>
+              <span class="author">匿名B</span>
+              <span>2026/11/14(土) 02:44:12</span>
+              <span class="uid">ID:mY5eW1z8</span>
+            </div>
+            <p>わかります。私も今週末に都内で数人で集まる予定です。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="2">参考になった (2)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">3</span>
+              <span class="author">渋谷・青年部</span>
+              <span>2026/11/14(土) 03:05:07</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p>お二方とも、よろしければ私どもがご案内いたします。痛みも苦しみもなく、永遠に枯れない緑の安らぎへお連れできますよ。まずはDMをお送りいたしましたので、渋谷の礼拝堂までお越しください。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="0">参考になった (0)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">4</span>
+              <span class="author op-badge">匿名希望</span>
+              <span>2026/11/14(土) 03:22:40</span>
+              <span class="uid">ID:h7U2cB9q</span>
+            </div>
+            <p>ありがとうございます。本当に優しい方ですね。これから向かいます。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="1">参考になった (1)</button>
+            </div>
+          </div>
+        </div>
+        <div class="thread-footer-bar">
+          <span>このスレッドは過去ログ倉庫に格納されています</span>
+          <a href="#top">▲ ページ上部へ</a>
+        </div>
+      </article>
+
+      <!-- Thread 4 -->
+      <article class="thread" id="neighbor" data-cat="neighbor">
+        <div class="thread-head">
+          <div class="thread-badges">
+            <span class="tag">ご近所・怪異</span>
+            <span class="tag tag-urgent">至急</span>
+            <span class="thread-stats">閲覧: 31,045 ／ レス: 4</span>
+          </div>
+          <h2 class="thread-title">【至急】上の階の住人が消えたあと、夜中に鉢を動かす音がします</h2>
+        </div>
+        <div class="res-list">
+          <div class="res op">
+            <div class="res-meta">
+              <span class="res-num">1</span>
+              <span class="author op-badge">世田谷201</span>
+              <span>2026/11/28(土) 02:41:19</span>
+              <span class="uid">ID:s201Rk9w</span>
+            </div>
+            <p>先月から上の階の人が急に音信不通で、管理会社が鍵を開けたら部屋はもぬけの殻だったそうです。ただ、北北東の隅に黒い鉢が1つだけ残っていて、夜中になるとそこから「ぎしぎし」と何かが伸びるような音がします。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="74">参考になった (74)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">2</span>
+              <span class="author">通りすがり</span>
+              <span>2026/11/28(土) 03:10:02</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p>それ、今どこに住んでるのか教えてもらえます？</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="3">参考になった (3)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">3</span>
+              <span class="author op-badge">世田谷201</span>
+              <span>2026/11/28(土) 03:18:44</span>
+              <span class="uid">ID:s201Rk9w</span>
+            </div>
+            <p>え、なんでですか？世田谷の古いアパートですけど…</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="5">参考になった (5)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">4</span>
+              <span class="author">無記名</span>
+              <span>2026/11/28(土) 03:29:55</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p><span class="anchor">&gt;&gt;3</span> ありがとうございます。いま下でお待ちしております。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="0">参考になった (0)</button>
+            </div>
+          </div>
+        </div>
+        <div class="thread-footer-bar">
+          <span>このスレッドは過去ログ倉庫に格納されています</span>
+          <a href="#top">▲ ページ上部へ</a>
+        </div>
+      </article>
+
+      <!-- Thread 5 -->
+      <article class="thread" id="lie" data-cat="net">
+        <div class="thread-head">
+          <div class="thread-badges">
+            <span class="tag">ネット・噂</span>
+            <span class="tag tag-closed">受付終了</span>
+            <span class="thread-stats">閲覧: 9,612 ／ レス: 3</span>
+          </div>
+          <h2 class="thread-title">最近ネットで見た変な診断サイトの話</h2>
+        </div>
+        <div class="res-list">
+          <div class="res op">
+            <div class="res-meta">
+              <span class="res-num">1</span>
+              <span class="author op-badge">名無し</span>
+              <span>2026/12/06(日) 21:11:30</span>
+              <span class="uid">ID:xL3vP9d4</span>
+            </div>
+            <p>フリー記者のブログで「渋谷の変な団体が100人集めてる」って書いてあったけど、あれ本当なのかな？</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="12">参考になった (12)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">2</span>
+              <span class="author">匿名</span>
+              <span>2026/12/06(日) 21:24:11</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p>あれ書いた記者、昔から嘘ばっかりついてる頭のおかしい人だよ。どこに住んでるのか知ってる人いたら教えてください。</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="1">参考になった (1)</button>
+            </div>
+          </div>
+          <div class="res">
+            <div class="res-meta">
+              <span class="res-num">3</span>
+              <span class="author">通りすがり</span>
+              <span>2026/12/06(日) 21:49:05</span>
+              <span class="uid">ID:nP101aZx</span>
+            </div>
+            <p>嘘ついてるのかどうか直接確かめたいので、自宅の住所わかる人いませんか？</p>
+            <div class="res-actions">
+              <button type="button" class="like-btn" data-count="0">参考になった (0)</button>
+            </div>
+          </div>
+        </div>
+        <div class="thread-footer-bar">
+          <span>このスレッドは過去ログ倉庫に格納されています</span>
+          <a href="#top">▲ ページ上部へ</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside>
+      <div class="side-card">
+        <div class="side-head">■ アクセス急上昇スレッド</div>
+        <div class="side-body">
+          <ol class="rank-list">
+            <li><span class="rank-num top">1</span><a href="#neighbor">上の階の住人が消えたあと、夜中に鉢を動かす音が…</a></li>
+            <li><span class="rank-num top">2</span><a href="#daughter">【助けて】娘が変な団体にハマって家を出たまま…</a></li>
+            <li><span class="rank-num top">3</span><a href="#couple">彼女が急に部屋の方角を気にしてサボテンを…</a></li>
+            <li><span class="rank-num">4</span><a href="#lie">最近ネットで見た変な診断サイトの話</a></li>
+            <li><span class="rank-num">5</span><a href="#gathering">もう疲れました。静かに旅立てる集まりを…</a></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-head">■ 外部の関連記録・調査リンク</div>
+        <div class="side-body">
+          <ul class="rank-list">
+            <li><a href="matome.html">都内連続失踪・未解決まとめ（個人メモ）</a></li>
+            <li><a href="https://sync-loft.com/saeki-report/" target="_blank" rel="noopener">佐伯の取材メモ（外部ブログ）</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-head">■ 過去ログ（月別）</div>
+        <div class="side-body">
+          <ul class="archive-months">
+            <li>2026年12月 (1)</li>
+            <li>2026年11月 (3)</li>
+            <li>2026年10月 (1)</li>
+            <li style="color:#9ca3af;">2026年09月 (閉鎖)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-head">■ 掲示板のご利用ルール</div>
+        <div class="side-body" style="color:#4b5563; line-height:1.6;">
+          ・個人を特定できる住所・本名等の投稿は禁止です。<br>
+          ・深夜帯の煽り・悪質な誘導行為はID単位で記録されます。<br>
+          ・現在、新規スレッド作成・返信機能は停止しております。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer-area">
+    &copy; おしえて！匿名相談室 運営委員会（過去ログ保管庫）
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.cat-tab');
+      var threads = document.querySelectorAll('.thread');
+      var statusEl = document.getElementById('filter-status');
+      var searchForm = document.getElementById('bbs-search-form');
+      var searchInput = document.getElementById('bbs-search-input');
+
+      function applyFilter(cat, q) {
+        var visibleCount = 0;
+        var query = (q || '').trim().toLowerCase();
+        threads.forEach(function (th) {
+          var matchCat = (cat === 'all' || th.getAttribute('data-cat') === cat);
+          var matchText = (!query || th.textContent.toLowerCase().indexOf(query) !== -1);
+          if (matchCat && matchText) {
+            th.style.display = '';
+            visibleCount++;
+          } else {
+            th.style.display = 'none';
+          }
+        });
+        if (query || cat !== 'all') {
+          statusEl.textContent = '表示中: ' + visibleCount + '件';
+        } else {
+          statusEl.textContent = '';
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          applyFilter(tab.getAttribute('data-cat'), searchInput.value);
+        });
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var activeTab = document.querySelector('.cat-tab.active');
+        var cat = activeTab ? activeTab.getAttribute('data-cat') : 'all';
+        applyFilter(cat, searchInput.value);
+      });
+
+      document.querySelectorAll('.like-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.classList.contains('voted')) return;
+          var c = parseInt(btn.getAttribute('data-count') || '0', 10) + 1;
+          btn.setAttribute('data-count', String(c));
+          btn.textContent = '参考になった (' + c + ')';
+          btn.classList.add('voted');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
