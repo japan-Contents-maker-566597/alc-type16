@@ -28,7 +28,7 @@
     const feedEl = document.getElementById("x-realtime-feed");
     if (feedEl) {
       const normalPosts = [
-        { avatar: "assets/avatars/av_1.jpg", name: "けんた", handle: "@kenta_0928", body: "ゆるっと100タイプ適職診断やったら『カリスマ美容師』だったｗ 当たりすぎて草 #ゆるっと100タイプ適職診断", likes: 128, rt: 24 },
+        { avatar: "assets/avatars/av_1.jpg", name: "けんた", handle: "@kenta_0928", body: "ゆるっと100タイプ天職診断やったら『カリスマ美容師』だったｗ 当たりすぎて草 #ゆるっと100タイプ天職診断", likes: 128, rt: 24 },
         { avatar: "assets/avatars/av_2.jpg", name: "りょう", handle: "@ryo_gamer", body: "100タイプ全部カートゥーンの絵柄違うの凄すぎ。図鑑眺めてるだけで時間溶けるｗ", likes: 312, rt: 51 },
         { avatar: "assets/avatars/av_3.jpg", name: "はる", handle: "@haru_run", body: "相性のいい相手タップするとそのまま詳細見れるの便利！みんな自分の相棒見つけて〜", likes: 88, rt: 12 },
         { avatar: "assets/avatars/av_2.jpg", name: "あおい", handle: "@aoi_cafe", body: "飲み会でみんなにやらせたら全員違う職業出てめっちゃ盛り上がったｗ", likes: 74, rt: 15 },
@@ -381,7 +381,7 @@
     }
 
     // 4. SNS Share Buttons (X, Instagram, TikTok)
-    const shareText = `私の適職タイプは【${typeObj.name}】でした！（シンクロ率${typeObj.matchRate}%） #ゆるっと100タイプ適職診断`;
+    const shareText = `私の天職タイプは【${typeObj.name}】でした！（シンクロ率${typeObj.matchRate}%） #ゆるっと100タイプ天職診断`;
     const shareUrl = window.location.origin + window.location.pathname;
     const xBtn = document.getElementById("share-x-btn");
     const igBtn = document.getElementById("share-ig-btn");
