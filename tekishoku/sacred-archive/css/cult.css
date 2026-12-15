@@ -56,29 +56,13 @@ body::after {
   top: -18px;
   background: linear-gradient(
     to bottom,
-    rgba(24, 2, 2, 0.96) 0%,
-    rgba(58, 5, 5, 0.90) 55%,
-    rgba(88, 9, 9, 0.88) 88%,
-    rgba(112, 12, 12, 0.95) 100%
+    rgba(24, 2, 2, 0.94) 0%,
+    rgba(62, 6, 6, 0.88) 65%,
+    rgba(92, 10, 10, 0.92) 95%,
+    rgba(110, 12, 12, 0) 100%
   );
-  border-radius: 0 0 50% 50% / 0 0 28px 28px;
-  box-shadow:
-    inset -2px 0 4px rgba(10, 0, 0, 0.8),
-    inset 1px 0 3px rgba(140, 20, 20, 0.25),
-    0 6px 10px rgba(0, 0, 0, 0.65);
+  clip-path: polygon(0 0, 100% 0, 78% 92%, 50% 100%, 22% 92%);
   animation: bloodCreep var(--dur, 75s) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-}
-
-.blood-stream::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 145%;
-  height: 16px;
-  background: radial-gradient(circle at 40% 35%, rgba(125, 16, 16, 0.95), rgba(42, 3, 3, 0.98) 72%);
-  border-radius: 50% 50% 48% 48% / 40% 40% 60% 60%;
 }
 
 @keyframes bloodCreep {

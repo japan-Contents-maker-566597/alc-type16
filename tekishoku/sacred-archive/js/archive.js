@@ -134,8 +134,8 @@
       if (tier === 1) {
         gateBox.innerHTML = `
           <div style="font-size:13px;color:#d4d8d2;margin-bottom:8px;">
-            <strong>【閲覧権限の昇格：青年部権限（第二区画の解錠）】</strong><br>
-            第二区画の記録を拝読するには、第一区画の記録（062等）や教団公式サイトにも記されし、御神体の根を拝受した<strong>「メキシコの地区名（カタカナ4文字）」</strong>をご入力ください。
+            <strong>【閲覧権限の昇格：青年部権限（第二区画 036〜070の解錠）】</strong><br>
+            第二区画の記録を拝読するには、第一区画（001〜035）の記録や教団公式サイトにも記されし、御神体の根を拝受した<strong>「メキシコの地区名（カタカナ4文字）」</strong>をご入力ください。
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="text" id="tier-pass-input" placeholder="カタカナ4文字…" style="flex:1;min-width:180px;background:#090b09;color:#d4d8d2;border:1px solid #354235;padding:7px 10px;font-family:inherit;">
@@ -156,8 +156,8 @@
       } else if (tier === 2) {
         gateBox.innerHTML = `
           <div style="font-size:13px;color:#d4d8d2;margin-bottom:8px;">
-            <strong>【閲覧権限の昇格：幹部権限（第三・第四区画および記録101の解錠）】</strong><br>
-            さらに奥の記録へ進むには、第二区画の記録にも通じる、魂の受信軸となる<strong>「聖なる方角（漢字3文字）」</strong>をご入力ください。
+            <strong>【閲覧権限の昇格：幹部権限（第三・第四区画 071〜100および記録101の解錠）】</strong><br>
+            さらに奥の記録へ進むには、第二区画（036〜070）の記録にも通じる、魂の受信軸となる<strong>「聖なる方角（漢字3文字）」</strong>をご入力ください。
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="text" id="tier-pass-input" placeholder="漢字3文字…" style="flex:1;min-width:180px;background:#090b09;color:#d4d8d2;border:1px solid #354235;padding:7px 10px;font-family:inherit;">
@@ -282,8 +282,14 @@
     const root = document.getElementById("dossier-root");
     const dmgCls = rec.redacted ? " is-damaged" : "";
     const imgStyle = buildPhotoStyle(rec.id);
+    const tierNow = getClearance();
+    const maxAllowedId = tierNow === 1 ? 35 : (tierNow === 2 ? 70 : 100);
     const prevLink = rec.id > 1 ? `<a href="record.html?id=${rec.id - 1}">← 前の記録（${pad3(rec.id - 1)}）</a>` : `<span></span>`;
-    const nextLink = rec.id < 100 ? `<a href="record.html?id=${rec.id + 1}">次の記録（${pad3(rec.id + 1)}） →</a>` : `<a href="ritual.html">記録 101：照合の儀へ →</a>`;
+    const nextLink = rec.id < maxAllowedId
+      ? `<a href="record.html?id=${rec.id + 1}">次の記録（${pad3(rec.id + 1)}） →</a>`
+      : (tierNow < 3
+          ? `<a href="./">▲ 権限昇格（秘教本一覧へ戻る）</a>`
+          : `<a href="ritual.html">記録 101：照合の儀へ →</a>`);
 
     root.innerHTML = `
       <div class="dossier-top">
@@ -313,31 +319,10 @@
 
       ${rec.excerpt ? `<div class="hand-note" style="color:#d4d8d2;border-color:#3d4d3d;background:#090c09;line-height:1.85;margin:16px 0;"><strong>【添付資料：押収端末・最後の記録】</strong><br>${rec.excerpt}</div>` : ""}
 
-      ${(rec.evidenceType && rec.evidenceType !== "audio") ? `
+      ${rec.evidenceType ? `
         <div style="margin:18px 0;padding:12px;border:1px solid #2c3a2c;background:#070907;">
           <div style="font-size:12px;color:#8fa38d;margin-bottom:8px;">▶ 添付画像資料：${rec.evidenceTitle || "押収証拠"}</div>
           <img src="evidence/ev_${rec.id}.png" alt="${rec.evidenceTitle || "添付資料"}" style="width:100%;max-width:520px;display:block;border:1px solid #222;margin:0 auto;">
-        </div>
-      ` : ""}
-
-      ${rec.evidenceType === "audio" ? `
-        <div style="margin:18px 0;padding:14px;border:1px solid #4a1e1e;background:#100808;">
-          <div style="font-size:12px;color:#fca5a5;margin-bottom:8px;">▶ 押収録音データ：${rec.evidenceTitle || "音声記録"}</div>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <button type="button" id="play-ev-tape" style="background:#3a1010;color:#fde2e2;border:1px solid #7f1d1d;padding:7px 14px;font-size:12px;cursor:pointer;">▶ 録音データを再生（00:03）</button>
-            <div style="display:flex;align-items:flex-end;gap:3px;height:22px;">
-              <span style="width:3px;height:8px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:18px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:12px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:21px;background:#c53030;"></span>
-              <span style="width:3px;height:10px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:16px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:7px;background:#8b1a1a;"></span>
-              <span style="width:3px;height:19px;background:#c53030;"></span>
-              <span style="width:3px;height:11px;background:#8b1a1a;"></span>
-            </div>
-          </div>
-          ${(rec.evidenceLines && rec.evidenceLines.length) ? `<p style="font-size:12px;color:#d4d8d2;margin-top:10px;line-height:1.7;">${rec.evidenceLines.join("<br>")}</p>` : ""}
         </div>
       ` : ""}
 
