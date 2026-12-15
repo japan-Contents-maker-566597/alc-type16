@@ -127,47 +127,72 @@
     osc.stop(time + duration + 0.02);
   }
 
+  let voiceActive = false;
+
+  function playVintageVoice(audioCtx, buffer, rate, vol, isCult) {
+    if (!buffer || voiceActive) return;
+    voiceActive = true;
+    const now = audioCtx.currentTime + 0.05;
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+
+    // Vintage tape / distant speaker filter + subtle haunting echo
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = isCult ? 190 : 320;
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = isCult ? 2900 : 2400;
+
+    const mainGain = audioCtx.createGain();
+    mainGain.gain.value = vol;
+
+    const delay = audioCtx.createDelay();
+    delay.delayTime.value = isCult ? 0.28 : 0.16;
+    const echoGain = audioCtx.createGain();
+    echoGain.gain.value = isCult ? 0.24 : 0.12;
+
+    src.connect(hp);
+    hp.connect(lp);
+    lp.connect(mainGain);
+    mainGain.connect(audioCtx.destination);
+
+    lp.connect(delay);
+    delay.connect(echoGain);
+    echoGain.connect(audioCtx.destination);
+
+    src.onended = function () {
+      voiceActive = false;
+    };
+    src.start(now);
+    customSource = src;
+  }
+
   function schedulePopBar(audioCtx) {
     const now = audioCtx.currentTime + 0.05;
-    const step = 0.22;
+    const step = 0.24;
+    // Slightly detuned vintage amusement park carousel waltz/jingle
     const melody = ["C5", "E5", "G5", "E5", "A5", "G5", "E5", "D5", "F5", "A5", "G5", "E5", "D5", "C5", "D5", "E5"];
     const bass = ["C3", "C3", "G3", "G3", "A4", "A4", "F3", "F3"];
     melody.forEach(function (note, idx) {
-      playTone(audioCtx, NOTE_FREQ[note], now + idx * step, step * 0.85, "square", 0.026);
+      const detune = (idx % 3 === 0) ? 0.996 : 1.0;
+      playTone(audioCtx, NOTE_FREQ[note] * detune, now + idx * step, step * 0.85, "triangle", 0.036);
     });
     bass.forEach(function (note, idx) {
-      playTone(audioCtx, NOTE_FREQ[note] * 0.5, now + idx * step * 2, step * 1.7, "triangle", 0.045);
+      playTone(audioCtx, NOTE_FREQ[note] * 0.5, now + idx * step * 2, step * 1.7, "sine", 0.045);
     });
-    if (customReversedBuffer || synthReversedBuffer) {
-      const src = audioCtx.createBufferSource();
-      const g = audioCtx.createGain();
-      src.buffer = customReversedBuffer || synthReversedBuffer;
-      g.gain.value = 0.22;
-      src.connect(g);
-      g.connect(audioCtx.destination);
-      src.start(now);
-      customSource = src;
-    }
+    playVintageVoice(audioCtx, customReversedBuffer || synthReversedBuffer, 1.15, 0.34, false);
     return melody.length * step * 1000;
   }
 
   function scheduleCultBar(audioCtx) {
     const now = audioCtx.currentTime + 0.05;
-    playTone(audioCtx, 65.41, now, 8.2, "sawtooth", 0.028);
-    playTone(audioCtx, 69.30, now, 8.2, "sine", 0.042); // unsettling beating
+    playTone(audioCtx, 65.41, now, 8.2, "sawtooth", 0.025);
+    playTone(audioCtx, 68.80, now, 8.2, "sine", 0.040); // unsettling beating
     playTone(audioCtx, 246.94, now + 1.8, 1.5, "sine", 0.022);
     playTone(audioCtx, 233.08, now + 5.2, 1.8, "sine", 0.022);
-    if (customBuffer || synthBuffer) {
-      const src = audioCtx.createBufferSource();
-      const g = audioCtx.createGain();
-      src.buffer = customBuffer || synthBuffer;
-      src.playbackRate.value = 0.86;
-      g.gain.value = 0.42;
-      src.connect(g);
-      g.connect(audioCtx.destination);
-      src.start(now);
-      customSource = src;
-    }
+    playVintageVoice(audioCtx, customBuffer || synthBuffer, 0.91, 0.72, true);
     return 8400;
   }
 
@@ -188,6 +213,7 @@
 
   function stopLoop() {
     isPlaying = false;
+    voiceActive = false;
     if (loopTimer) {
       clearTimeout(loopTimer);
       loopTimer = null;
