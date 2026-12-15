@@ -48,6 +48,7 @@
             <button type="button" id="play-rev-btn" style="background:#1c241c;color:#d4d8d2;border:1px solid #425242;padding:6px 12px;font-size:12px;cursor:pointer;">表の向き（鏡写し）で聴く</button>
             <button type="button" id="play-fwd-btn" style="background:#2d0e0e;color:#fca5a5;border:1px solid #7f1d1d;padding:6px 12px;font-size:12px;cursor:pointer;">正しき向き（正再生・0.85x）で聴く</button>
           </div>
+          <button type="button" id="transcript-toggle-btn" style="display:none;background:transparent;border:1px solid #425242;color:#9ca3af;padding:4px 10px;font-size:11px;cursor:pointer;margin-bottom:8px;">※聴き取りにくい場合は文字起こしを表示</button>
           <div id="chant-transcript" style="display:none;font-size:13px;color:#fca5a5;line-height:1.8;border-top:1px dashed #3f1d1d;padding-top:8px;">
             「ねっこが　かわく　あかい　ちを<br>
             　ひゃくの　めを　とじ　まだ　たりない<br>
@@ -58,8 +59,8 @@
 
       <form id="ritual-form" class="ritual-form-cult">
         <label>
-          <span>一、御神木を部屋に安置する際、必ず向けるべき聖なる方角は？</span>
-          <input type="text" id="word-1" placeholder="方角（漢字三文字）" required>
+          <span>一、五十二年周期の「審判の日」において、前回の節目（二〇二六年の五十二年前）にあたる西暦は？</span>
+          <input type="text" id="word-1" placeholder="半角数字4桁" required>
         </label>
         <label>
           <span>二、渋谷本山の地下にて、御神体「アトラ＝ノパリ」が初めて御目覚めになられた西暦は？</span>
@@ -89,9 +90,9 @@
       <h2 class="dossier-section-title">きょうだんからの ごあいさつ</h2>
       <p class="dossier-body" style="line-height:2.05;">
         ここまで　おこしくださり　ありがとうございます。<br><br>
-        おもての　しんだんで　こころの　かたむきを　おしえてくださったこと。<br>
+        <span id="no101-type-line"></span>おもての　しんだんで　こころの　かたむきを　おしえてくださったこと。<br>
         いつつの　とびらを　ごじぶんの　あしで　くぐられたこと。<br>
-        そして　いま　せいなる　ほうがく・めざめの　とし・おそなえの　ことばを　ごじぶんの　ゆびで　おさめられたこと。<br><br>
+        そして　いま　めぐりくる　とし・めざめの　とし・おそなえの　ことばを　ごじぶんの　ゆびで　おさめられたこと。<br><br>
         すべて　アトラ＝ノパリの　きまりどおりの　てじゅんでございました。<br>
         のぞんで　ひらいてくださった　ことに　かんしゃいたします。
       </p>
@@ -101,6 +102,15 @@
       <div class="hand-note" style="font-size:15px;line-height:1.9;">
         ありがとうございます。<br>
         <strong>きんじつ　おむかえに　あがります。</strong>
+      </div>
+
+      <div style="margin-top:22px;padding:16px;background:#070807;border:1px solid #4d1919;text-align:center;">
+        <p style="font-size:12px;color:#fca5a5;margin-bottom:10px;letter-spacing:0.08em;">■ 記録一〇一 到達証明（ネタバレ無しで共有できます）</p>
+        <canvas id="no101-card-canvas" width="900" height="472" style="width:100%;max-width:520px;height:auto;border:1px solid #7f1d1d;display:block;margin:0 auto 12px;"></canvas>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a id="no101-download-btn" href="#" download="kiroku_101.png" style="background:#1c0a0a;color:#fca5a5;border:1px solid #7f1d1d;padding:8px 14px;font-size:12px;text-decoration:none;">証明カードを保存（PNG）</a>
+          <a id="no101-share-x-btn" href="#" target="_blank" rel="noopener" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;padding:8px 14px;font-size:12px;text-decoration:none;">X で報告する</a>
+        </div>
       </div>
     </div>
   </div>
@@ -149,13 +159,21 @@
       const revBtn = document.getElementById("play-rev-btn");
       const fwdBtn = document.getElementById("play-fwd-btn");
       const transcript = document.getElementById("chant-transcript");
+      const transcriptToggle = document.getElementById("transcript-toggle-btn");
+      if (transcriptToggle && transcript) {
+        transcriptToggle.addEventListener("click", () => {
+          const open = transcript.style.display === "block";
+          transcript.style.display = open ? "none" : "block";
+          transcriptToggle.textContent = open ? "※聴き取りにくい場合は文字起こしを表示" : "文字起こしを閉じる";
+        });
+      }
       if (revBtn && window.NopalAudio) {
         revBtn.addEventListener("click", () => window.NopalAudio.playClip(true, 1.0));
       }
       if (fwdBtn && window.NopalAudio) {
         fwdBtn.addEventListener("click", () => {
           window.NopalAudio.playClip(false, 0.85);
-          if (transcript) transcript.style.display = "block";
+          if (transcriptToggle) transcriptToggle.style.display = "inline-block";
         });
       }
 
@@ -165,8 +183,8 @@
         const w2 = document.getElementById("word-2").value.trim();
         const w3 = document.getElementById("word-3").value.trim();
 
-        const ok1 = w1 === "北北東" || w1 === "ほくほくとう";
-        const ok2 = w2 === "2011" || w2 === "２０１１";
+        const ok1 = w1 === "1974" || w1 === "１９７４" || w1 === "1974年";
+        const ok2 = w2 === "2011" || w2 === "２０１１" || w2 === "2011年";
         const ok3 = w3 === "ち" || w3 === "血" || w3 === "あかいち" || w3 === "赤い血";
 
         if (ok1 && ok2 && ok3) {
@@ -178,12 +196,72 @@
 
           gate.style.display = "none";
           done.style.display = "block";
-          document.getElementById("no101-time").textContent = new Date().toLocaleDateString("ja-JP");
+          const nowStr = new Date().toLocaleString("ja-JP");
+          document.getElementById("no101-time").textContent = nowStr;
+          const savedType = localStorage.getItem("nopal_user_type_name") || "";
+          const typeLineEl = document.getElementById("no101-type-line");
+          if (typeLineEl && savedType) {
+            typeLineEl.innerHTML = `あなたが おもての しんだんで『<strong style="color:#fca5a5;">${savedType}</strong>』と でられたことも、`;
+          }
           let ans = [];
           try { ans = JSON.parse(localStorage.getItem("nopal_user_answers") || "[]"); } catch (_) {}
           document.getElementById("no101-answers").innerHTML = ans.length
             ? "<strong>【おもての しんだんで うかがった おこたえ】</strong><br>" + ans.map((a, i) => `・とい${i + 1}：${a}`).join("<br>")
             : "<strong>【ごあんない】</strong><br>・おこたえの きろくも すでに うけとっております";
+
+          // Render spoiler-free 101st Proof Card
+          const cv = document.getElementById("no101-card-canvas");
+          if (cv && cv.getContext) {
+            const ctx = cv.getContext("2d");
+            ctx.fillStyle = "#060706";
+            ctx.fillRect(0, 0, 900, 472);
+            ctx.strokeStyle = "#7f1d1d";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(18, 18, 864, 436);
+            ctx.strokeStyle = "#2b1212";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(28, 28, 844, 416);
+
+            // Subtle 22.5-deg tilted tall shadow motif on right
+            ctx.save();
+            ctx.translate(760, 430);
+            ctx.rotate(22.5 * Math.PI / 180);
+            ctx.fillStyle = "rgba(127, 29, 29, 0.16)";
+            ctx.fillRect(-26, -370, 52, 370);
+            ctx.restore();
+
+            ctx.fillStyle = "#9ca3af";
+            ctx.font = "bold 18px serif";
+            ctx.fillText("CHURCH OF ST. NOPAL // RECORD NO.101", 54, 78);
+
+            ctx.fillStyle = "#fca5a5";
+            ctx.font = "bold 40px serif";
+            ctx.fillText("あなたは 101人目の", 54, 165);
+            ctx.fillText("「お迎え対象」に 選ばれました。", 54, 222);
+
+            ctx.fillStyle = "#d4d8d2";
+            ctx.font = "22px serif";
+            ctx.fillText(savedType ? `表層記録：『${savedType}』` : "表層記録：照合完了", 54, 292);
+            ctx.fillText(`受付日時：${nowStr}`, 54, 332);
+
+            ctx.fillStyle = "#7f1d1d";
+            ctx.font = "bold 20px serif";
+            ctx.fillText("ありがとうございます。きんじつ おむかえに あがります。", 54, 398);
+
+            ctx.fillStyle = "#6b7280";
+            ctx.font = "16px sans-serif";
+            ctx.fillText("ゆるっと100タイプ天職診断", 640, 415);
+
+            const dlBtn = document.getElementById("no101-download-btn");
+            if (dlBtn) dlBtn.href = cv.toDataURL("image/png");
+          }
+          const shareX = document.getElementById("no101-share-x-btn");
+          if (shareX) {
+            const txt = encodeURIComponent("「ゆるっと100タイプ天職診断」を最後まで辿ったら、101人目に選ばれました。");
+            const url = encodeURIComponent("https://sync-loft.com/tekishoku/");
+            const tags = encodeURIComponent("ゆるっと100タイプ天職診断");
+            shareX.href = `https://twitter.com/intent/tweet?text=${txt}&url=${url}&hashtags=${tags}`;
+          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           err.textContent = "ことばが あいません。きろくと さんびかの こえを おたしかめください。";

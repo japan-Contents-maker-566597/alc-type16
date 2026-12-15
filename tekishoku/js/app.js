@@ -154,6 +154,10 @@
         quizBox.style.display = "none";
         loadingBox.style.display = "block";
         const targetId = determineResultId();
+        try {
+          const matchedType = CAREER_TYPES.find((t) => t.id === targetId);
+          if (matchedType) localStorage.setItem("nopal_user_type_name", matchedType.name);
+        } catch (_) {}
         setTimeout(() => {
           window.location.href = `../types/${targetId}/`;
         }, 900);
@@ -237,6 +241,11 @@
     const typeIdx = CAREER_TYPES.findIndex((t) => t.id === typeId);
     const typeObj = CAREER_TYPES[typeIdx];
     if (!typeObj) return;
+    try {
+      if (!localStorage.getItem("nopal_user_type_name")) {
+        localStorage.setItem("nopal_user_type_name", typeObj.name);
+      }
+    } catch (_) {}
 
     // 1. Track Compatibility Maze Progress silently (no game UI)
     if (!isNoriMode) {

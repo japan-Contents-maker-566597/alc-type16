@@ -217,15 +217,55 @@
     osc.stop(startTime + duration + 0.05);
   }
 
+  function playShariSfx(audioCtx, startTime) {
+    const dur = 0.55;
+    const len = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const t = i / audioCtx.sampleRate;
+      const burst = (Math.sin(t * 48) > 0.25 ? 1 : 0.08);
+      data[i] = (Math.random() * 2 - 1) * burst * Math.exp(-t * 4.2);
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 3400 + Math.random() * 1400;
+    bp.Q.value = 3.2;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.055;
+    src.connect(bp);
+    bp.connect(gain);
+    if (typeof audioCtx.createStereoPanner === "function") {
+      const pan = audioCtx.createStereoPanner();
+      pan.pan.value = (Math.random() * 1.7) - 0.85;
+      gain.connect(pan);
+      pan.connect(audioCtx.destination);
+    } else {
+      gain.connect(audioCtx.destination);
+    }
+    src.start(startTime);
+  }
+
   function scheduleCultBar(audioCtx) {
     const now = audioCtx.currentTime + 0.04;
     const nextMs = Math.floor(2600 + Math.random() * 4800); // Irregular tempo (2.6s - 7.4s)
     const durSec = nextMs / 1000 + 0.6;
+    const tier = parseInt(localStorage.getItem("nopal_clearance_tier") || "1", 10);
 
     // Drifting low dissonant drones with pitch sag (sickening tape stretch)
     const baseLow = 58 + Math.random() * 9;
     playSlidingTone(audioCtx, baseLow, baseLow * (0.94 + Math.random() * 0.04), now, durSec, "sawtooth", 0.022);
     playSlidingTone(audioCtx, baseLow + 3.4, baseLow + 1.8 + Math.random() * 2.5, now, durSec, "sine", 0.038);
+
+    // Stereo "shari-shari / kari-kari" needle scraping starts from Tier 2+
+    if (tier >= 2) {
+      const scrapes = tier >= 3 ? 2 : 1;
+      for (let s = 0; s < scrapes; s++) {
+        playShariSfx(audioCtx, now + 0.25 + Math.random() * Math.max(0.5, nextMs / 1000 - 0.9));
+      }
+    }
 
     // Unpredictable off-grid tritone / minor-2nd whispers & tinnitus pulses
     const pulseCount = 2 + Math.floor(Math.random() * 4);
@@ -356,7 +396,7 @@
   }
 
   function playClickSfx() {
-    if (sessionStorage.getItem("nopal_bgm_on") === "0") return;
+    if (currentMode !== "cult" && sessionStorage.getItem("nopal_bgm_on") === "0") return;
     const audioCtx = ensureCtx();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
@@ -392,7 +432,7 @@
   }
 
   function playKeySfx() {
-    if (sessionStorage.getItem("nopal_bgm_on") === "0") return;
+    if (currentMode !== "cult" && sessionStorage.getItem("nopal_bgm_on") === "0") return;
     const audioCtx = ensureCtx();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
@@ -410,6 +450,9 @@
   }
 
   function playDoorSealSfx() {
+    if (navigator.vibrate) {
+      try { navigator.vibrate([90, 40, 140]); } catch (_) {}
+    }
     const audioCtx = ensureCtx();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
