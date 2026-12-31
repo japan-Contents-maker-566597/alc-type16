@@ -1,0 +1,41 @@
+name: X Auto Post (Yurutto Tekishoku Official)
+
+on:
+  schedule:
+    # 毎日 12:15 JST (03:15 UTC) に昼の通常ポスト
+    - cron: '15 3 * * *'
+    # 毎週 火曜・金曜 02:15 JST (月曜・木曜 17:15 UTC) に深夜の不穏ポスト
+    - cron: '15 17 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '投稿モードを選択 (daily: 昼の通常 / midnight: 深夜の不穏 / dryrun: テスト出力のみ)'
+        required: true
+        default: 'dryrun'
+        type: choice
+        options:
+          - dryrun
+          - daily
+          - midnight
+
+jobs:
+  post-to-x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run X Auto Post script
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          EVENT_CRON: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: node scripts/x-autopost.mjs
