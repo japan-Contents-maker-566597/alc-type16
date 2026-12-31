@@ -46,13 +46,17 @@ function pickMode() {
 }
 
 function pickPost(mode) {
-  const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const startMs = Date.parse((data.startDate || '2027-01-01') + 'T00:00:00+09:00');
+  const nowMs = Date.now();
+  const elapsedDays = Math.max(0, Math.floor((nowMs - startMs) / (1000 * 60 * 60 * 24)));
   if (mode === 'midnight') {
     const list = data.midnight;
-    return list[dayIndex % list.length];
+    // Twice a week progression (approx every 3-4 days)
+    const slot = Math.floor(elapsedDays / 3);
+    return list[slot % list.length];
   }
   const list = data.daily;
-  return list[dayIndex % list.length];
+  return list[elapsedDays % list.length];
 }
 
 async function main() {
